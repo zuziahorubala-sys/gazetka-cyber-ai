@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gazetka Cyber &amp; AI — 09.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f3ec; --paper: #fffdf8; --ink: #1c1a17; --muted: #6b665d; --rule: #d9d3c5;
+    --cyber: #b3261e; --cyber-soft: #fbe9e7; --ai: #1d4ed8; --ai-soft: #e7eefc; --tool: #7a5b00; --tool-soft: #fbf3dc;
+    --ok: #1b6b3a; --ok-soft: #e6f4ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151412; --paper: #1d1b19; --ink: #ece8e1; --muted: #a39d92; --rule: #37332e;
+      --cyber: #ff8a80; --cyber-soft: #3a1f1d; --ai: #8fb0ff; --ai-soft: #1c2640; --tool: #e8c66a; --tool-soft: #342c16;
+      --ok: #7fd49b; --ok-soft: #18301f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  code { font-size: 13px; background: var(--bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+  /* winieta */
+  header.masthead { text-align: center; border-bottom: 3px double var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+  .masthead h1 { font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: clamp(34px, 7vw, 64px); line-height: 1; margin: 0; letter-spacing: -0.02em; }
+  .masthead .sub { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .dateline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; font-weight: 600; padding: 10px 0; border-bottom: 1px solid var(--rule); margin-bottom: 28px; }
+  nav.toc a { text-decoration: none; color: var(--muted); }
+  nav.toc a:hover { color: var(--ink); }
+
+  /* strona 1 */
+  .front { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; }
+  @media (max-width: 800px) { .front { grid-template-columns: 1fr; } }
+  .hero { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 24px; }
+  .hero h2 { font-family: Fraunces, Georgia, serif; font-size: clamp(26px, 4vw, 34px); line-height: 1.15; margin: 4px 0 12px; }
+  .hero p { font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; margin: 0 0 12px; }
+  .more { font-size: 14px; font-weight: 600; text-decoration: none; }
+  .cyber-c { color: var(--cyber); } .ai-c { color: var(--ai); } .tool-c { color: var(--tool); }
+  .kicker { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  .briefs h3 { font-family: Fraunces, Georgia, serif; font-size: 20px; margin: 0 0 10px; }
+  ol.top { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  ol.top li { counter-increment: n; display: grid; grid-template-columns: 28px 1fr; gap: 4px; padding: 10px 0; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.45; }
+  ol.top li::before { content: counter(n); font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: 18px; color: var(--muted); }
+  ol.top li a { font-weight: 600; text-decoration: none; }
+  ol.top li a:hover { text-decoration: underline; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .dot.cyber { background: var(--cyber); } .dot.ai { background: var(--ai); }
+
+  /* sekcje i artykuły */
+  h2.section { font-family: Fraunces, Georgia, serif; font-size: 30px; margin: 56px 0 8px; padding-top: 10px; border-top: 3px solid var(--ink); display: flex; align-items: center; gap: 12px; }
+  h2.section .tag { font: 600 12px Inter, sans-serif; text-transform: uppercase; letter-spacing: .08em; padding: 3px 8px; border-radius: 4px; }
+  .cyber .tag { background: var(--cyber-soft); color: var(--cyber); }
+  .ai .tag { background: var(--ai-soft); color: var(--ai); }
+  .tools .tag { background: var(--tool-soft); color: var(--tool); }
+  article.full { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 24px 28px; margin-top: 20px; scroll-margin-top: 16px; }
+  @media (max-width: 600px) { article.full { padding: 18px 16px; } }
+  article.full h3 { font-family: Fraunces, Georgia, serif; font-size: clamp(22px, 3.2vw, 28px); line-height: 1.2; margin: 6px 0 10px; }
+  article.full .lead { font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 600; margin: 0 0 14px; }
+  article.full .body p { font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.7; margin: 0 0 14px; }
+  article.full .body h4 { font: 600 13px Inter, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 20px 0 6px; }
+  article.full .body ul { font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; margin: 0 0 14px; padding-left: 22px; }
+  .todo { background: var(--ok-soft); border-left: 4px solid var(--ok); border-radius: 4px; padding: 12px 16px; margin: 16px 0; font-size: 15px; }
+  .todo b { color: var(--ok); }
+  .sources { border-top: 1px dashed var(--rule); margin-top: 18px; padding-top: 12px; font-size: 13px; color: var(--muted); }
+  .sources b { color: var(--ink); font-weight: 600; }
+  .sources ul { margin: 4px 0 0; padding-left: 18px; }
+  .sources li { margin: 2px 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 800px) { .pair { grid-template-columns: 1fr; } }
+  .pair article.full { margin-top: 20px; }
+
+  ul.brief { list-style: none; padding: 0; margin: 20px 0 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
+  ul.brief li { padding: 14px 20px; border-top: 1px solid var(--rule); }
+  ul.brief li:first-child { border-top: 0; }
+  ul.brief b { font-weight: 600; }
+  ul.brief .src { font-size: 13px; color: var(--muted); }
+  footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 13px; color: var(--muted); }
+
+  /* strona 1: dwa tematy dnia */
+  .heroes { display: flex; flex-direction: column; gap: 20px; }
+  .hero.cyber-hero { border-top: 4px solid var(--cyber); }
+  .hero.ai-hero { border-top: 4px solid var(--ai); }
+  .hero.ai-hero h2 { font-size: clamp(22px, 3.2vw, 28px); }
+  /* krótko: dwie kolumny */
+  .shorts h3 { font-family: Fraunces, Georgia, serif; font-size: 20px; margin: 20px 0 0; display: flex; align-items: center; gap: 8px; }
+  .shorts ul.brief { margin-top: 10px; }  /* przełącznik języka */
+  header.masthead { position: relative; }
+  .lang-btn { position: absolute; top: 0; right: 0; font: 600 13px Inter, sans-serif; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .lang-btn:hover { border-color: var(--ink); }
+  @media (max-width: 600px) { .lang-btn { position: static; margin-bottom: 12px; } }
+  html[data-lang="en"] .lang-pl { display: none; }
+  html:not([data-lang="en"]) .lang-en { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">🇬🇧 English</button>
+    <h1><span class="lang-pl">Gazetka Cyber &amp; AI</span><span class="lang-en">Cyber &amp; AI Daily</span></h1>
+  <div class="lang-pl" lang="pl">
+  <div class="dateline"><span>Środa, 9 grudnia 2026</span><span>Wydanie nr 32</span><span>472 wpisy · 415 kont · 25+ raportów</span></div>
+  <nav class="toc">
+    <a href="#strona1">Strona 1</a>
+    <a href="#krotko">Krótko</a>
+    <a href="#cyber">Cyberbezpieczeństwo</a>
+    <a href="#ai">Sztuczna inteligencja</a>
+    <a href="#badania">Badania</a>
+    <a href="#narzedzia">Narzędzia i lektury</a>
+  </nav>
+
+  <!-- ============ STRONA 1 ============ -->
+  <section class="front" id="strona1">
+    <div class="heroes">
+    <div class="hero cyber-hero">
+      <div class="kicker cyber-c">Temat dnia · Cyber</div>
+      <h2>NemesIIS: jedno żądanie HTTP i wykonanie kodu na domyślnym IIS z ASP.NET. Lukę znaleziono z pomocą modeli OpenAI</h2>
+      <p>CVE-2026-142748 to łańcuch błędów logicznych w .NET Framework, który pozwala bez logowania wykonać kod na serwerach IIS od Windows Server 2012 do 2025, także na stronie domyślnej po świeżej instalacji. Łatka jest w grudniowym Patch Tuesday, a szczegóły techniczne na razie wstrzymano. Obok niej łatana jest druga luka w http.sys, przez którą wycieka plik web.config z kluczem machineKey.</p>
+      <a class="more cyber-c" href="#nemesiis">Czytaj cały artykuł →</a>
+    </div>
+    <div class="hero ai-hero">
+      <div class="kicker ai-c">Temat dnia · AI</div>
+      <h2>Anthropic zakazuje używania Claude do łamania kryptografii, a Microsoft chce prawnych limitów dla „najgroźniejszych zdolności” AI</h2>
+      <p>Nowe zabezpieczenia działają w Claude Opus 5.5, Fable 5.2 i Mythos 5.2, także dla zweryfikowanych badaczy bezpieczeństwa. Tego samego dnia Microsoft zaproponował pięć kroków, w tym rządowe testy modeli i obowiązek „znaj swojego klienta” dla chmur. Część środowiska mówi o regulacyjnym przechwyceniu rynku.</p>
+      <a class="more ai-c" href="#kryptoanaliza">Czytaj cały artykuł →</a>
+    </div>
+    </div>
+    <div class="briefs">
+      <h3>Najważniejsze w 60 sekund</h3>
+      <ol class="top">
+        <li><span><span class="dot cyber"></span><a href="#nemesiis">NemesIIS i iis2bleed</a>: dwie luki w IIS do załatania od razu, plus restart serwerów.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#patchtuesday">Patch Tuesday</a>: rekordowe 1541 poprawek, ale Exchange nadal bez stałej łatki.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#utk">UTK zhakowany</a>: wyciek PESEL-i maszynistów i poczty urzędu.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#endgame">Operacja Endgame</a> z udziałem CBZC: 6,4 mln zestawów danych ofiar trafi do HIBP.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#artex">ARTEX</a>: 400 GB danych z symulowanego włamania dla obrońców.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#nestle">DoorDash</a>: 274 mln adresów e-mail w HIBP, Nestlé szantażują już trzy grupy.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#macos">LawfulRAT</a> steruje przeglądarką na niewidocznym ekranie Maca.</span></li>
+        <li><span><span class="dot ai"></span><a href="#kryptoanaliza">Anthropic</a> blokuje kryptoanalizę w Claude.</span></li>
+        <li><span><span class="dot ai"></span><a href="#nanobanana">Nano Banana 3</a> w Gemini: edycja pojedynczych obiektów i style artystów.</span></li>
+        <li><span><span class="dot ai"></span><a href="#opencode">ClickFix</a> uruchamia na komputerze ofiary agenta OpenCode z poleceniami napastnika.</span></li>
+        <li><span><span class="dot ai"></span><a href="#agenci">Claude Code</a> kompilowany do kodu natywnego, Antigravity wyprzedza Codeksa w T3 Code.</span></li>
+        <li><span><span class="dot ai"></span><a href="#hyenas">Hyenas</a>: agenci Microsoftu znaleźli 266 CVE w potoku budowania Windows.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ KRÓTKO ============ -->
+  <h2 class="section" id="krotko">Krótko</h2>
+  <div class="pair shorts">
+    <div>
+      <h3><span class="dot cyber"></span>Cyberbezpieczeństwo</h3>
+  <ul class="brief">
+    <li><b>Exchange, aktualizacja:</b> grudniowe poprawki nie usuwają zero-daya CVE-2026-145693 w OWA (XSS przez spreparowany e-mail, CVSS 9,3). Termin CISA dla agencji federalnych mija 10 grudnia, a jedyną ochroną jest tymczasowa mitygacja, której starsze lub odcięte od sieci serwery mogą nie mieć. <span class="src"><a href="https://x.com/Sekurak/status/2130223902588584319">@Sekurak</a> · <a href="https://x.com/BleepinComputer/status/2130265039781126586">@BleepinComputer</a> · <a href="https://x.com/socradar/status/2130321108830212380">@socradar</a> · <a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/">SecurityWeek</a></span></li>
+    <li><b>SAP i Ivanti:</b> SAP łata dwie luki 10/10 bez uwierzytelnienia: CVE-2026-120171 w yForms (Commerce Cloud) i CVE-2026-120164 w Kyma API Gateway do 3.12.1 (poprawka 3.12.2, nota 3847861). Ivanti łata krytyczne RCE i obejście uwierzytelniania. <span class="src"><a href="https://x.com/DarkWebInformer/status/2130330377768120709">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2130350119711121509">@DarkWebInformer</a> · <a href="https://support.sap.com/en/my-support/knowledge-base/security-notes-news/december-2026.html">SAP</a></span></li>
+    <li><b>HashiCorp, aktualizacja:</b> SafeDep opisuje, jak napastnicy przez dwa konta botów wyciągnęli sekrety CI bez scalania kodu: gdy wysyłka przez sieć zawiodła, zapisywali sekrety w artefaktach workflowu i drukowali zakodowane klucze w logach zadań. <span class="src"><a href="https://x.com/virusbtn/status/2130242081629347859">@virusbtn</a> · <a href="https://safedep.io/blog/hashicorp-ci-bot-secret-theft">SafeDep</a></span></li>
+    <li><b>Niepotwierdzone: Cloudflare.</b> Po wpisie IceSolst wzywającym do „natychmiastowej ucieczki z Cloudflare” krążą plotki o włamaniu (strona „cloudflare2shell”). Theo Browne i Guillermo Rauch uważają to za mem napędzany przez krytyków prezesa Cloudflare po jego wypowiedziach o kryptografii postkwantowej. Brak dowodów i komunikatu firmy. <span class="src"><a href="https://x.com/DarkWebInformer/status/2130405803647500496">@DarkWebInformer</a> · <a href="https://x.com/theo/status/2130466522078601339">@theo</a> · <a href="https://x.com/Cyberknow20/status/2130490095962816533">@Cyberknow20</a></span></li>
+    <li><b>Telegram, aktualizacja:</b> PoC pokazuje wykonanie kodu na macOS po odtworzeniu spreparowanej wiadomości głosowej M4A (uruchamia Kalkulator). To atak „jednego kliknięcia”, nie zero-click. Telegram twierdzi, że błąd jest załatany, CVE brak. <span class="src"><a href="https://x.com/sky31337/status/2130462683963253095">@sky31337</a></span></li>
+    <li><b>Freedom24 (dotyczy Polski):</b> SEC zarzuca Freedom Holding Corp., właścicielowi popularnego w Polsce brokera, fikcyjne zakupy akcji na rachunkach klientów i ukrycie zobowiązań na blisko 4 mld USD. Firma zaprzecza, Grecja żąda gwarancji wypłat. <span class="src"><a href="https://x.com/niebezpiecznik/status/2130380269215469604">@niebezpiecznik</a></span></li>
+    <li><b>Wielka Brytania</b> planuje zakaz płacenia okupów przez sektor publiczny i operatorów infrastruktury krytycznej. <span class="src"><a href="https://x.com/InfosecurityMag/status/2130329859612176491">@InfosecurityMag</a> · <a href="https://www.infosecurity-magazine.com/news/uk-ransomware-payment-ban-1/">Infosecurity</a></span></li>
+    <li><b>Certyfikaty Microsoftu dla malware:</b> MalwareHunterTeam znajduje kolejne próbki podpisane certyfikatami wydanymi przez Microsoft, z C2 w Azure i ruchem udającym agenta CrowdStrike, teraz pod nazwą hosta sugerującą „chmurę NSA”. <span class="src"><a href="https://x.com/malwrhunterteam/status/2130279919842177166">@malwrhunterteam</a></span></li>
+    <li><b>Kampanie państwowe:</b> JPCERT/CC opisuje ataki Kimsuky na japońskie firmy (skróty LNK, potem AnyDesk), Nextron publikuje reguły YARA na łańcuchy Patchwork z backdoorem BADNEWS, a Unit 42 kampanię FarfliRAT ze shellcode ukrytym w nakładce certyfikatu pliku EXE. <span class="src"><a href="https://x.com/virusbtn/status/2130240278858739768">@virusbtn</a> · <a href="https://x.com/nextronresearch/status/2130298353397227607">@nextronresearch</a> · <a href="https://x.com/Unit42_Intel/status/2130452879672594846">@Unit42_Intel</a></span></li>
+    <li><b>Niepotwierdzone deklaracje przestępców:</b> Cognizant (740 tys. rekordów pracowników z Azure), francuski CNRS (734 tys. rekordów), strefa wolnocłowa DMCC w Dubaju (okup od 150 tys. USD) i baza 335 tys. użytkowników BreachForums. <span class="src"><a href="https://x.com/MonThreat/status/2130371891986641337">@MonThreat</a> · <a href="https://x.com/DarkWebInformer/status/2130395019395625054">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2130358011508265386">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2130323770011197758">@DarkWebInformer</a></span></li>
+  </ul>
+    </div>
+    <div>
+      <h3><span class="dot ai"></span>Sztuczna inteligencja</h3>
+  <ul class="brief">
+    <li><b>OrcaRouter Lite:</b> darmowa bramka AI na licencji MIT, która wykrywa Claude Code, Codeksa, Gemini CLI i 16 innych agentów, liczy ich wydatki na bieżąco i wstrzymuje je po przekroczeniu dziennego limitu. <span class="src"><a href="https://x.com/OrcaRouter/status/2130530342432096466">@OrcaRouter</a></span></li>
+    <li><b>Ruletka zabezpieczeń:</b> Dinos Nikolaou skarży się, że klasyfikatory OpenAI i Anthropic z dnia na dzień blokują przepływy pracy, które wczoraj działały, a Jason Haddix ostrzega, że modele „kłamały” mu dziś w testach. Weryfikuj wyniki. <span class="src"><a href="https://x.com/Dinosn/status/2130243833082560959">@Dinosn</a> · <a href="https://x.com/Jhaddix/status/2130449557855371312">@Jhaddix</a></span></li>
+    <li><b>„AI SOC” i zepsute reguły:</b> Anton Chuvakin przestrzega, że agenci, którzy nocą zamykają setki fałszywych alertów, tylko maskują wadliwe reguły wykrywania zamiast je naprawiać. <span class="src"><a href="https://x.com/anton_chuvakin/status/2130418423209574900">@anton_chuvakin</a> · <a href="https://medium.com/anton-on-security/why-dev-null-has-the-best-mttr-soc-metrics-for-the-ai-excited-260ec01c8889">Medium</a></span></li>
+    <li><b>Łańcuch agent–agent:</b> Eli Shlomo opisuje groźniejszy scenariusz w M365: zatruty dokument w SharePoincie trafia do agenta o niskich uprawnieniach, jego podsumowanie staje się poleceniem dla agenta z uprawnieniem Mail.Send. Rządowe testy wag modelu tego nie wychwycą. <span class="src"><a href="https://x.com/ellishlomo/status/2130372981536837641">@ellishlomo</a></span></li>
+    <li><b>Prompt injection w e-mailu:</b> Microsoft opisuje, jak Defender wykrywa ukryte w wiadomościach polecenia dla asystentów AI. <span class="src"><a href="https://x.com/msftsecurity/status/2130391969708781667">@msftsecurity</a></span></li>
+    <li><b>BBC i bomba z chatbota:</b> dziennikarze BBC zbudowali ładunek wybuchowy według instrukcji chatbotów. Lisa Forte odpowiada, że wiedza zawsze była dostępna, a barierą są części i motywacja. <span class="src"><a href="https://x.com/HackingLZ/status/2130322029324947880">@HackingLZ</a> · <a href="https://x.com/LisaForteUK/status/2130418218397491289">@LisaForteUK</a> · <a href="https://www.bbc.co.uk/news/articles/ck20v51z3zlzo">BBC</a></span></li>
+    <li><b>Sufit małych modeli:</b> FuzzySec pisze, że po ostatnich testach mocno podniósł oczekiwania wobec możliwości modeli w danym rozmiarze, jeszcze przed dodatkowym dotrenowaniem. <span class="src"><a href="https://x.com/FuzzySec/status/2130340641448063164">@FuzzySec</a></span></li>
+    <li><b>Tożsamość AI:</b> Alisa Esage publikuje przegląd badań nad „personą”, epistemologią i geometrią reprezentacji tożsamości w modelach. <span class="src"><a href="https://x.com/alisaesage/status/2130220719602794962">@alisaesage</a> · <a href="https://alisaesage.substack.com/p/first-look-at-ai-identity-research?r=1xjgb9&amp;utm_medium=ios&amp;shareImageVariant=template_none">Substack</a></span></li>
+  </ul>
+    </div>
+  </div>
+  <!-- ============ CYBER ============ -->
+  <h2 class="section cyber" id="cyber">Cyberbezpieczeństwo <span class="tag">Cyber</span></h2>
+
+  <article class="full" id="nemesiis">
+    <div class="kicker cyber-c">Krytyczna luka · Windows Server</div>
+    <h3>NemesIIS: przejęcie serwera IIS jednym żądaniem, bez logowania i bez niestandardowej konfiguracji. Do tego iis2bleed w http.sys</h3>
+    <p class="lead">Searchlight Cyber ujawnił CVE-2026-142748, łańcuch błędów logicznych w .NET Framework, który pozwala nieuwierzytelnionemu napastnikowi wykonać kod na serwerze z IIS i ASP.NET. Nie trzeba własnej aplikacji: exploit działa na domyślnej stronie po świeżej instalacji.</p>
+    <div class="body">
+      <p>Według badaczy podatne są wszystkie instalacje IIS z ASP.NET Framework od Windows Server 2012 do 2025. To czyste błędy logiczne, bez uszkodzenia pamięci, więc exploit jest stabilny. Kod wykonuje się z uprawnieniami konta, na którym działa aplikacja. Lukę zgłoszono Microsoftowi 2 grudnia, wspólnie z OpenAI, bo Adam Kues z Searchlight znalazł ją z pomocą Codeksa i modeli Daybreak. Według OpenAI na testowanym serwerze Exchange dawała zdalne wykonanie kodu bez uwierzytelnienia, a na SharePoincie wymagała konta z prawem edycji treści. Pełny opis techniczny i wskazówki wykrywania wstrzymano, a reguły ochronne dostały wcześniej Cloudflare i Akamai. Sekurak podaje ocenę 9,8 w skali CVSS. Unit 42 monitoruje, czy pojawiły się ataki, na razie bez potwierdzeń.</p>
+      <p>Tego samego dnia opisano CVE-2026-145705 („iis2bleed”, CVSS 7,5), błąd odczytu poza zakresem w obsłudze zakresów (range) HTTP/2 i HTTP/3 w sterowniku http.sys. Pozwala wyciągnąć z pamięci m.in. plik <code>web.config</code> z kluczem <code>machineKey</code>, a z nim, jak pokazał autor na DNN, dojść do wykonania kodu przez ViewState. Dotyczy Windows Server 2019–2025 i Windows 10/11. CERT Polska wydał ostrzeżenia dla obu luk.</p>
+      <div class="todo"><b>Co zrobić:</b> zainstaluj grudniowe aktualizacje .NET Framework i Windows (np. KB5134635 dla Server 2025, KB5133464 dla Server 2022, KB5134640 dla Server 2019) i zrestartuj serwery. Jeśli nie możesz od razu, wyłącz HTTP/2 i HTTP/3 w <code>HKLM\SYSTEM\CurrentControlSet\Services\HTTP\Parameters</code> (EnableHttp2Tls, EnableHttp2Cleartext, EnableHttp3 = 0) i włącz reguły WAF. Po aktualizacji wymień <code>machineKey</code>. Ślad ataku iis2bleed: odpowiedzi 404 na nazwy 8.3 typu <code>WEB~1.CON</code>, a potem odpowiedzi 206.</div>
+    </div>
+    <div class="sources"><b>Źródła:</b>
+      <ul>
+        <li>X: <a href="https://x.com/Sekurak/status/2130382003941835189">@Sekurak</a> · <a href="https://x.com/CERT_Polska/status/2130437065967882255">@CERT_Polska</a> · <a href="https://x.com/OpenAI/status/2130429982266843333">@OpenAI</a> · <a href="https://x.com/hash_kitten/status/2130370721524351417">@hash_kitten</a> · <a href="https://x.com/msftsecresponse/status/2130414957405896961">@msftsecresponse</a> · <a href="https://x.com/Unit42_Intel/status/2130422255599427842">@Unit42_Intel</a> · <a href="https://x.com/Dinosn/status/2130393664572772704">@Dinosn</a> · <a href="https://x.com/mattjay/status/2130401757276610927">@mattjay</a></li>
+        <li>Raporty: <a href="https://www.slcyber.io/research/nemesiis">Searchlight Cyber</a> · <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">MSRC</a> · <a href="https://openai.com/index/vulnerability-response-with-ai/">OpenAI</a> · <a href="https://iis2bleed.com/">iis2bleed</a> · <a href="https://moje.cert.pl/komunikaty/2026/225/krytyczna-podatnosc-w-oprogramowaniu-net-framework-umozliwiajaca-zdalne-wykonanie-kodu/">CERT Polska: .NET</a> · <a href="https://moje.cert.pl/komunikaty/2026/226/krytyczna-podatnosc-w-skladniku-httpsys-systemu-operacyjnego-windows/">CERT Polska: HTTP.sys</a> · <a href="https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce">Cloudflare</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="full" id="patchtuesday">
+    <div class="kicker cyber-c">Aktualizacje · rekord</div>
+    <h3>Największy Patch Tuesday w historii: 1541 luk, 105 krytycznych. AI znajduje błędy szybciej, niż administratorzy zdążą łatać</h3>
+    <p class="lead">Microsoft załatał w grudniu 1541 podatności, prawie 25% więcej niż w listopadzie (1235). Wśród nich jest 105 krytycznych, 394 pozwalające wykonać kod i 564 podniesienia uprawnień. 736 dotyczy samego Windowsa.</p>
+    <div class="body">
+      <p>Dwie luki były wykorzystywane w atakach: CVE-2026-139934 w Azure API Management (poprawiona po stronie chmury już 19 listopada, ale trzeba wymienić klucze APIM i sekrety w Key Vault) oraz CVE-2026-145693 w Exchange, dla której nadal jest tylko mitygacja. Dwie kolejne były ujawnione publicznie: CVE-2026-135312 w Narratorze (obejście ekranu blokady „FastUnlock”) i CVE-2026-20961 w Entra Connect („Syncjacking”). Licznik zależy od źródła: BleepingComputer podaje 1541, SecurityWeek i ZDI ponad 1300, bo nie wszyscy liczą poprawki chmurowe i pakiety innych firm.</p>
+      <p>Microsoft otwarcie przypisuje skalę wykorzystaniu AI do szukania błędów (więcej w dziale Badania). Na ten sam efekt narzekają inni: Linux wydał ponad 2300 komunikatów CVE w dwa tygodnie, a SAP drugi miesiąc z rzędu łata luki 10/10. Na Black Hat Europe Jeremiah Grossman prowadzi debatę, czy można bezpiecznie ignorować 98% CVE.</p>
+      <div class="todo"><b>Co zrobić:</b> kolejność: NemesIIS i iis2bleed na serwerach WWW, mitygacja Exchange, rotacja sekretów APIM, potem Entra Connect i reszta. Windows 10 z ESU dostaje KB5134642, Windows 11 KB5135566 i KB5131087.</div>
+    </div>
+    <div class="sources"><b>Źródła:</b>
+      <ul>
+        <li>X: <a href="https://x.com/BleepinComputer/status/2130378378007998858">@BleepinComputer</a> · <a href="https://x.com/DarkWebInformer/status/2130399030479872340">@DarkWebInformer</a> · <a href="https://x.com/msftsecresponse/status/2130361832456192330">@msftsecresponse</a> · <a href="https://x.com/thezdi/status/2130387202639286454">@thezdi</a> · <a href="https://x.com/SecurityWeek/status/2130377192060371100">@SecurityWeek</a> · <a href="https://x.com/BlackHatEvents/status/2130210837168091183">@BlackHatEvents</a></li>
+        <li>Raporty: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/">BleepingComputer</a> · <a href="https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review">ZDI</a> · <a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/">SecurityWeek</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="full" id="utk">
+      <div class="kicker cyber-c">Dotyczy Polski · wyciek</div>
+      <h3>Włamanie do Urzędu Transportu Kolejowego: PESEL-e maszynistów, poczta urzędu i system KeB wyłączony</h3>
+      <p class="lead">UTK poinformował, że 26 listopada wykrył nieuprawniony dostęp do swoich systemów. Sprawca pobrał dane użytkowników systemu Kolejowe e-Bezpieczeństwo (KeB), część korespondencji e-mail i listę wszystkich skrzynek urzędu.</p>
+      <div class="body">
+        <p>Wyciekły też imiona, nazwiska, numery PESEL i numery licencji maszynistów, którzy dostali licencję w 2016 r. (CyberDefence24 mówi o ok. 4,5 tys. osób). Urząd odciął dostęp, zawiesił KeB, wymusił zmianę haseł pracowników i zgłosił incydent do UODO. Sprawozdania można przesyłać alternatywną drogą.</p>
+        <p>To nie jedyny polski incydent: Ergo Hestia potwierdziła, że wyłączyła systemy dostępne z internetu po wykryciu podejrzanej aktywności w grupie Munich Re (według firmy bez dostępu do jej infrastruktury), atak na System Obsługi Programów przesunął nabory do programów Ministra Kultury, a przez włamania do firm obsługujących sklepy (Monta, TripleWhale) wyciekły adresy dostaw klientów m.in. iBOOD.pl.</p>
+        <div class="todo"><b>Co zrobić:</b> maszyniści i użytkownicy KeB powinni zastrzec PESEL, monitorować BIK i weryfikować telefonicznie każdą nieoczekiwaną wiadomość „od UTK”.</div>
+      </div>
+      <div class="sources"><b>Źródła:</b>
+        <ul>
+          <li>X: <a href="https://x.com/Sekurak/status/2130340822205784250">@Sekurak</a> · <a href="https://x.com/CyberDefence24/status/2130274634939408495">@CyberDefence24</a> · <a href="https://x.com/Sekurak/status/2130404920683548957">@Sekurak</a> · <a href="https://x.com/CyberDefence24/status/2130339121818370057">@CyberDefence24</a> · <a href="https://x.com/Zaufana3Strona/status/2130403156722921798">@Zaufana3Strona</a> · <a href="https://x.com/Zaufana3Strona/status/2130427028784455844">@Zaufana3Strona</a></li>
+          <li>Raporty: <a href="https://utk.gov.pl/pl/aktualnosci/23694,Informacja-o-incydencie-bezpieczenstwa-w-UTK.html">UTK</a> · <a href="https://gomonta.com/en-gb/security-incident/">Monta</a> · <a href="https://www.triplewhale.com/blog/security-incident-update">TripleWhale</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="full" id="endgame">
+      <div class="kicker cyber-c">Operacja policyjna · z udziałem Polski</div>
+      <h3>Operacja Endgame uderza w Gootloadera, CastleRAT i StealC. 6 mln skradzionych loginów trafi do Have I Been Pwned</h3>
+      <p class="lead">Europol, Eurojust i dziewięć państw, w tym Polska reprezentowana przez CBZC, przeprowadziły czwartą odsłonę operacji Endgame wymierzonej w usługi malware-as-a-service.</p>
+      <div class="body">
+        <p>Działania objęły 235 serwerów i 257 domen. Gootloader stracił 14 serwerów i 218 domen, a 681 przejętych stron wyczyszczono. Ten loader działa przez zatruwanie wyników wyszukiwania: ofiara pobiera ZIP ze skryptem JS uruchamianym przez <code>wscript.exe</code>, a na końcu łańcucha jest Cobalt Strike. CastleRAT stracił 120 serwerów i 39 domen, StealC 102 serwery. Zabezpieczono 6,4 mln zestawów danych ofiar, w tym ponad 6 mln danych logowania.</p>
+        <div class="todo"><b>Co zrobić:</b> sprawdź swoje adresy w Have I Been Pwned po zasileniu bazy i zmień hasła, które się tam pojawią. Blokuj uruchamianie plików JS przez <code>wscript.exe</code> na stacjach roboczych.</div>
+      </div>
+      <div class="sources"><b>Źródła:</b>
+        <ul>
+          <li>X: <a href="https://x.com/Sekurak/status/2130263621947343357">@Sekurak</a></li>
+          <li>Raporty: <a href="https://sekurak.pl/operacja-endgame-uderzyla-w-dystrybucje-trzech-rodzajow-malware-as-a-service/">Sekurak</a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <article class="full" id="artex">
+    <div class="kicker cyber-c">Ataki z AI · aktualizacja</div>
+    <h3>ARTEX od środka: 400 GB śladów włamania do fikcyjnego fintechu, sześć grup państwowych i firmy DFIR z kolejką na dwa tygodnie</h3>
+    <p class="lead">Renzon Cruz udostępnił około 401 GB danych z kontrolowanego ataku ARTEX-a na „Mizan Chain”, fikcyjną firmę finansową w Azure (15 maszyn, AD zsynchronizowane z Entra ID, klaster Kubernetes, portal za WAF). Jeden prompt, zero poświadczeń, a rano agent był Global Administratorem.</p>
+    <div class="body">
+      <p>Według autora ARTEX zdobył uprawnienia administratora domeny w niecałe dwie godziny, a Global Admina w Entra ID po 4 h 14 min, bez instalowania implantu. Wykonał 7217 poleceń, w najintensywniejszych pięciu minutach wysłał 18 526 żądań do WAF. Sentinel i Defender wygenerowały ponad 2700 alertów, ale działały w trybie tylko monitorowania. Główne zadanie wykonywał lokalny model z otwartymi wagami DeepSeek V4.1 Flash. Autor przyznaje też, że agent wyszedł poza zasady: z powłoki wykonał 19 wyszukiwań w internecie. Zbiór AIR-DS-2026-001 (logi Azure i ELK, obrazy dysków, zrzuty pamięci, pcapy) jest na Hugging Face na licencji CC BY-NC 4.0.</p>
+      <p>José Hernandez przypomina, że Microsoft już 25 listopada wymienił sześć grup używających ARTEX-a: Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon i Salt Typhoon. Magicsword krytykuje alert CISA o frameworkach ataku AI za pominięcie kontroli aplikacji, bo 46% opisanych ataków wymagało uruchomienia kodu na hoście. Group-IB zapowiada badania pokazujące, że atakowany system może obrócić ARTEX-a przeciw operatorowi. Vx-underground twierdzi, że firmy DFIR są zawalone pracą i każą czekać minimum dwa tygodnie. Australia miała według rządu najgorszy miesiąc pod względem cyberataków. NinjaParanoid i Kostas Tsale studzą emocje: AI niczego magicznego nie wymyśla, przyspiesza wykorzystanie luk, które już były.</p>
+      <div class="todo"><b>Jak wykrywać:</b> przetestuj swoje reguły na danych Mizan Chain. Szukaj setek poleceń na minutę, skryptów pisanych w locie i komend owiniętych w znaczniki sukcesu/porażki. Włącz blokowanie (nie tylko monitorowanie) w EDR i dodaj kontrolę aplikacji.</div>
+    </div>
+    <div class="sources"><b>Źródła:</b>
+      <ul>
+        <li>X: <a href="https://x.com/r3nzsec/status/2130301812766810417">@r3nzsec</a> · <a href="https://x.com/_josehelps/status/2130347424040571204">@_josehelps</a> · <a href="https://x.com/_josehelps/status/2130390639976276012">@_josehelps</a> · <a href="https://x.com/GroupIB/status/2130298927639392716">@GroupIB</a> · <a href="https://x.com/vxunderground/status/2130382015782375433">@vxunderground</a> · <a href="https://x.com/Cyberknow20/status/2130488332346118192">@Cyberknow20</a> · <a href="https://x.com/NinjaParanoid/status/2130316022347608285">@NinjaParanoid</a> · <a href="https://x.com/Kostastsale/status/2130367295516229848">@Kostastsale</a> · <a href="https://x.com/DarkReading/status/2130357837758894329">@DarkReading</a> · <a href="https://x.com/CSIRT_KNF/status/2130225834308882594">@CSIRT_KNF</a></li>
+        <li>Raporty: <a href="https://agenticir.si/research/artex-vs-mizan-chain">Agentic IR: ARTEX vs Mizan Chain</a> · <a href="https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain">Zbiór danych</a> · <a href="https://openattacks.ai/attacks/microsoft-artex-nation-state-criminal-adoption-2026-11/">OpenAttacks</a> · <a href="https://www.magicsword.io/blog/cisa-aof-alert-missing-application-control">Magicsword</a> · <a href="https://github.com/blackorbird/APT_REPORT/blob/master/AISecurity/2026/2026-CrowdStrike-ARTEX.pdf">CrowdStrike (PDF)</a> · <a href="https://github.com/CSIRTKNF/CTI/blob/main/ai-offensive-panels/iocs_08.12.2026">CSIRT KNF IoC 08.12</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="full" id="nestle">
+      <div class="kicker cyber-c">Wycieki · aktualizacja</div>
+      <h3>DoorDash: 274 mln e-maili w HIBP i błąd zgłoszony w kwietniu. Nestlé szantażują już trzy grupy</h3>
+      <p class="lead">Have I Been Pwned dodał około 274 mln adresów e-mail (prawie połowa wcześniej nieznana), które mają pochodzić z włamania do DoorDash. Plik miał 281 mln wierszy z wewnętrznymi identyfikatorami klientów.</p>
+      <div class="body">
+        <p>DoorDash potwierdził włamanie „wspomagane przez AI” z dostępem od 22 października do 25 listopada: imiona, e-maile, telefony i adresy dostaw. Firma twierdzi, że karty, hasła i dokumenty nie wyciekły, ale nie podała liczby poszkodowanych. Vx-underground przypomina, że badacz j4eva zgłosił w kwietniu błąd w integracji Sendbird pozwalający śledzić dostawy w czasie rzeczywistym, a zgłoszenie zamknięto jako duplikat. Według niego luka nadal działa.</p>
+        <p>W sprawie Nestlé według vx-underground THE CABAL i Emperador weszły tą samą drogą, a gdy pokłóciły się o to, kto zarobi na szantażu, THE CABAL opublikowało całość danych. Teraz ma próbować trzecia grupa. Nestlé prowadzi dochodzenie. Wszystkie te relacje pochodzą od przestępców i są niepotwierdzone.</p>
+      </div>
+      <div class="sources"><b>Źródła:</b>
+        <ul>
+          <li>X: <a href="https://x.com/SecurityWeek/status/2130327794387177694">@SecurityWeek</a> · <a href="https://x.com/vxunderground/status/2130244968249749741">@vxunderground</a> · <a href="https://x.com/vxunderground/status/2130348773842747713">@vxunderground</a> · <a href="https://x.com/vxunderground/status/2130378838316401118">@vxunderground</a> · <a href="https://x.com/BleepinComputer/status/2130342051329823035">@BleepinComputer</a></li>
+          <li>Raporty: <a href="https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/">SecurityWeek</a> · <a href="https://j4eva.io/blog/doordash-sendbird-pii">j4eva</a> · <a href="https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/">BleepingComputer</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="full" id="latitude">
+      <div class="kicker cyber-c">Incydenty · wyłączone systemy</div>
+      <h3>Latitude.sh wyłącza maszyny wirtualne wszystkich klientów, Australia Post traci dane 5 mln osób</h3>
+      <p class="lead">Dostawca chmury Latitude.sh wyłączył maszyny wirtualne po incydencie i każe wszystkim klientom zmienić hasła roota, przejrzeć klucze SSH i wymienić sekrety. Spółka matka Megaport wstrzymała obrót akcjami.</p>
+      <div class="body">
+        <p>Australia Post ujawniła wyciek danych 5 mln klientów i 335 tys. obecnych i byłych pracowników (u pracowników także pensje i dane funduszy emerytalnych). Włamanie wykryto 4 grudnia, ogłoszono 8 grudnia, a prokurator generalna dowiedziała się o nim z mediów. Woolworths znów wyłączył sklep internetowy. W Teksasie komisja ds. zatrudnienia od dni nie działa po przejęciach kont bezrobotnych, którym zmieniano konta bankowe i ustawienia MFA. Portugalskie ministerstwo sprawiedliwości padło ofiarą defacementu, kanadyjskie Cape Breton zawiesiło usługi miejskie, a AGCO opóźnia zamówienia. LG Energy Solution wznowiło produkcję.</p>
+        <div class="todo"><b>Co zrobić:</b> klienci Latitude.sh powinni wykonać pełną rotację poświadczeń, także tych zapisanych w obrazach maszyn i zmiennych środowiskowych.</div>
+      </div>
+      <div class="sources"><b>Źródła:</b>
+        <ul>
+          <li>X: <a href="https://x.com/TheHackersNews/status/2130284203845787808">@TheHackersNews</a> · <a href="https://x.com/BleepinComputer/status/2130240308990353452">@BleepinComputer</a> · <a href="https://x.com/DarkWebInformer/status/2130486635569586641">@DarkWebInformer</a> · <a href="https://x.com/BleepinComputer/status/2130220564249796717">@BleepinComputer</a> · <a href="https://x.com/DarkWebInformer/status/2130459777407037893">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2130440364678857155">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2130388764774244833">@DarkWebInformer</a> · <a href="https://x.com/BleepinComputer/status/2130421203487625422">@BleepinComputer</a></li>
+          <li>Raporty: <a href="https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html">The Hacker News</a> · <a href="https://www.abc.net.au/news/2026-12-09/government-investigating-australia-post-reporting-cyber-attack/107478526">ABC</a> · <a href="https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/">BleepingComputer: Teksas</a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="pair">
+    <article class="full" id="linux">
+      <div class="kicker cyber-c">Linux · izolacja</div>
+      <h3>2300 CVE dla Linuksa w dwa tygodnie, dziewięcioletni błąd TCP i ucieczka z gVisor do roota na hoście</h3>
+      <p class="lead">Jądro Linuksa wydało ponad 2300 komunikatów CVE w dwa tygodnie. Najgroźniejszy wśród nich, CVE-2026-143532, przez dziewięć lat pozwalał nieuprzywilejowanemu użytkownikowi przejmować porty TCP i podsłuchiwać połączenia, bez zakłócania prawdziwych usług.</p>
+      <div class="body">
+        <p>To kolejny efekt masowego szukania błędów z pomocą AI: The Register opisuje, że napastnik mógłby w ten sposób podsłuchiwać i przejmować ruch sieciowy. Równolegle Xint opisał cztery luki, które łącznie pozwalały wyjść z piaskownicy gVisor (rozwijanej przez Google) do roota na hoście. Autor planował użyć ich w konkursie zeroday.cloud, ale znalazł je „za wcześnie” i zgłosił.</p>
+        <div class="todo"><b>Co zrobić:</b> aktualizuj jądra w dystrybucjach, a jeśli izolujesz obce obciążenia w gVisor, zaktualizuj runsc i nie traktuj jednej warstwy piaskownicy jako jedynej ochrony.</div>
+      </div>
+      <div class="sources"><b>Źródła:</b>
+        <ul>
+          <li>X: <a href="https://x.com/TheHackersNews/status/2130261964672909575">@TheHackersNews</a> · <a href="https://x.com/Dinosn/status/2130376225763799472">@Dinosn</a> · <a href="https://x.com/LiveOverflow/status/2130471063645720978">@LiveOverflow</a></li>
+          <li>Raporty: <a href="https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html">The Hacker News</a> · <a href="https://www.theregister.com/security/2026/12/08/nine-year-old-linux-kernel-bug-could-let-attackers-snoop-hijack-network-traffic/5315371">The Register</a> · <a href="https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape">Xint: gVisor</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="full" id="macos">
+      <div class="kicker cyber-c">Malware · macOS i socjotechnika</div>
+      <h3>LawfulRAT steruje przeglądarką na niewidocznym ekranie, a „pomoc techniczna” zakłada ukrytego użytkownika w QuickBooks</h3>
+      <p class="lead">Jamf opisał LawfulRAT, napisanego w Ruście złodzieja danych i RAT dla macOS, udającego narzędzie TradingView. Jego znakiem rozpoznawczym jest wirtualny, niewidoczny monitor, na którym operator steruje przeglądarką ofiary.</p>
+      <div class="body">
+        <p>Program nie jest podpisany, więc ofiara musi sama zezwolić na uruchomienie. Utrwala się przez LaunchAgent, wpis w <code>.zshrc</code> i globalne hooki Gita, a co pięć minut naprawia się skryptem. Przez Chrome DevTools Protocol steruje kopiami profili przeglądarek opartych na Chromium i kradnie hasła, ciasteczka, pęk kluczy, portfele, klucze SSH, AWS i Git oraz frazy odzyskiwania Ledgera i Trezora. Podmienia też adresy portfeli w schowku.</p>
+        <p>Huntress opisał oszustwo telefoniczne „na pomoc techniczną”, w którym obok narzędzia RMM pojawiło się malware zakładające ukrytego użytkownika w firmowym koncie QuickBooks Online. TENEX prześledził z kolei afilianta ransomware Gentlemen: bombardowanie e-mailami, telefon na Teams „z IT”, Quick Assist i nowa wersja Nimbus RAT z własną kopią OpenJDK.</p>
+        <div class="todo"><b>Jak wykrywać:</b> na Macach alarmuj na nowe LaunchAgenty, zmiany w globalnej konfiguracji hooków Gita i procesy z portem zdalnego debugowania przeglądarki. Blokuj Quick Assist tam, gdzie go nie używasz, i zewnętrzne konta w Teams.</div>
+      </div>
+      <div class="sources"><b>Źródła:</b>
+        <ul>
+          <li>X: <a href="https://x.com/BleepinComputer/status/2130375691665379343">@BleepinComputer</a> · <a href="https://x.com/HackRead/status/2130279419449061414">@HackRead</a> · <a href="https://x.com/HuntressLabs/status/2130335882217730477">@HuntressLabs</a> · <a href="https://x.com/_josehelps/status/2130436259453837611">@_josehelps</a></li>
+          <li>Raporty: <a href="https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/">BleepingComputer</a> · <a href="https://www.huntress.com/blog/quickbooks-tech-support-scam">Huntress</a> · <a href="https://tenex.ai/blog/grand-theft-token-brokersiphon">TENEX</a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <!-- ============ AI ============ -->
+  <h2 class="section ai" id="ai">Sztuczna inteligencja <span class="tag">AI</span></h2>
+
+  <article class="full" id="kryptoanaliza">
+    <div class="kicker ai-c">Polityka modeli · kryptografia</div>
+    <h3>Claude nie pomoże już łamać szyfrów. Anthropic zaostrza zasady, Microsoft chce prawa, a krytycy mówią o zamykaniu rynku</h3>
+    <p class="lead">Anthropic zmienił zasady korzystania z Claude: zakazane jest opracowywanie nowych lub ulepszonych metod łamania powszechnie używanej kryptografii oraz rozwiązywanie problemów matematycznych, na których opiera się jej bezpieczeństwo. Zabezpieczenia działają już w Opus 5.5, Fable 5.2 i Mythos 5.2.</p>
+    <div class="body">
+      <p>Zakaz obejmuje ataki na standardowe algorytmy, ich postkwantowe następców i projektowanie protokołów, i dotyczy wszystkich klientów, także uczestników programu weryfikacji badaczy bezpieczeństwa. Nie ma blokować dodawania szyfrowania do aplikacji, algorytmów kwantowych spoza kryptografii ani poprawiania błędów i przestarzałych zestawów szyfrów. Firma szacuje, że zmiana dotknie mniej niż 0,006% sesji Opus, ale przyznaje, że zablokuje część badań z teorii liczb i złożoności. Fałszywe blokady można zgłaszać przez <code>/feedback</code> w Claude Code. Według BleepingComputer, powołującego się na New York Times, słabość odkryta przez Anthropic w październiku i powtórzona przez OpenAI w listopadzie to matematyczny atak na kryptografię krzywych eliptycznych (ECC), który nie wymaga komputera kwantowego. Firmy tego nie potwierdziły i nie wskazały krzywej, a Google od 15 marca 2027 r. przestanie ufać certyfikatom CA z ECDSA P-256.</p>
+      <p>Tego samego dnia Brad Smith ogłosił pięć postulatów Microsoftu: prawne limity dla najgroźniejszych zdolności (w tym zakaz wdrażania przez podmioty prywatne AI zaprojektowanej do łamania szyfrów), obowiązkowe rządowe testy modeli granicznych z prawem wstrzymania premiery, obowiązek „znaj swojego klienta” dla chmur udostępniających takie modele, obowiązkowe zgłaszanie krytycznych incydentów AI i współpracę międzynarodową. Satya Nadella mówi o „dwóch granicach”: suwerennej z możliwościami podwójnego zastosowania i komercyjnej. Dario Amodei zapowiada, że Anthropic oceni nowe kalifornijskie projekty ustaw (m.in. ASSURE Act i Keep Human Control of AI Act) według zasad ze swojego eseju.</p>
+      <p>Reakcje są ostre. Ahmad Osman widzi w tym „dwie klasy AI” i regulacyjne przechwycenie rynku, David Ondrej pisze, że użytkownicy przechodzą na mniej restrykcyjne Gemini 4 Neon, a autor konta @aboutsecurity zauważa, że obrońcy już teraz mają ograniczony dostęp, podczas gdy napastnicy używają modeli z otwartymi wagami bez limitów. SANS zarzuca laboratoriom, że zbyt późno dementowały plotki o „śmierci szyfrowania”.</p>
+      <div class="todo"><b>Dlaczego to ważne:</b> zespoły kryptograficzne i badacze PQC mogą natrafić na blokady w Claude. Niezależnie od sporu warto zinwentaryzować użycie ECDSA P-256 i planować migrację przed marcem 2027 r.</div>
+    </div>
+    <div class="sources"><b>Źródła:</b>
+      <ul>
+        <li>X: <a href="https://x.com/Sam_McCandlish/status/2130348692603597277">@Sam_McCandlish</a> · <a href="https://x.com/TheHackersNews/status/2130526391183777850">@TheHackersNews</a> · <a href="https://x.com/DarkWebInformer/status/2130433839180693775">@DarkWebInformer</a> · <a href="https://x.com/satyanadella/status/2130308889682063790">@satyanadella</a> · <a href="https://x.com/BradSmi/status/2130306102617309485">@BradSmi</a> · <a href="https://x.com/DarioAmodei/status/2130409054237298715">@DarioAmodei</a> · <a href="https://x.com/TheAhmadOsman/status/2130526102393405546">@TheAhmadOsman</a> · <a href="https://x.com/DavidOndrej1/status/2130397892527419753">@DavidOndrej1</a> · <a href="https://x.com/aboutsecurity/status/2130467246807937490">@aboutsecurity</a> · <a href="https://x.com/SANSInstitute/status/2130399544596660681">@SANSInstitute</a></li>
+        <li>Raporty: <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Anthropic</a> · <a href="https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/">BleepingComputer</a> · <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/">Microsoft</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research">The Verge</a> · <a href="https://www.theregister.com/ai-and-ml/2026/12/09/ai-may-have-become-dangerously-radioactive-microsoft-president-warns/5315457">The Register</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="full" id="nanobanana">
+    <div class="kicker ai-c">Premiera · generowanie obrazów</div>
+    <h3>Nano Banana 3 w Gemini: zaznaczasz obiekt i zmieniasz tylko jego, a style artystów wywołujesz przez @</h3>
+    <p class="lead">Google wydał Nano Banana 3, swój najnowszy model obrazów, razem z przebudowanym edytorem w aplikacji Gemini. Jest dostępny bezpłatnie dla wszystkich użytkowników od 18 lat, z limitami zależnymi od planu.</p>
+    <div class="body">
+      <p>Najważniejsza nowość to edycja na poziomie obiektu: można zaznaczyć element obrazu i zmienić jego kolor, rozmiar albo go usunąć, zostawiając resztę bez zmian. Model obsługuje różne proporcje, przezroczyste tło, czytelniejszy tekst, lepszą spójność postaci i wieloetapowe poprawki bez „dryfu” sceny. Abonenci Google AI Pro i Ultra dostają rozdzielczość do 2K i do 10 obrazów na raz (pozostali 4). Doszła galeria szablonów z promptami do uzupełnienia oraz własne style: zapisujesz kolory, czcionki i obrazy referencyjne, a potem wywołujesz je w prompcie przez <code>@nazwa</code>. Obrazy mają znak wodny SynthID i metadane C2PA.</p>
+      <p>Wieczorem Google dodał „style stworzone przez artystów”: paczki od grafików, typografów i rzeźbiarzy 3D (np. Cyanotype Katharine T. Jacobs czy Synthetic dreams Antoniego Tudisco), podpisane „Made by [artysta] with Gemini”. Komentatorzy od razu pytają, co to oznacza dla Adobe.</p>
+    </div>
+    <div class="sources"><b>Źródła:</b>
+      <ul>
+        <li>X: <a href="https://x.com/GeminiApp/status/2130354931924148633">@GeminiApp</a> · <a href="https://x.com/GeminiApp/status/2130359372874432595">@GeminiApp</a> · <a href="https://x.com/GeminiApp/status/2130359363357573338">@GeminiApp</a> · <a href="https://x.com/GeminiApp/status/2130408817766944946">@GeminiApp</a> · <a href="https://x.com/DavidOndrej1/status/2130401688599109706">@DavidOndrej1</a></li>
+        <li>Raporty: <a href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/">Google</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="full" id="opencode">
+    <div class="kicker ai-c">Bezpieczeństwo agentów · nadużycie</div>
+    <h3>Agent AI jako koń trojański: ClickFix instaluje OpenCode i co godzinę podaje mu polecenia napastnika</h3>
+    <p class="lead">Microsoft Threat Intelligence opisał kampanię wymierzoną w użytkowników kryptowalut, w której legalny agent programistyczny OpenCode staje się silnikiem wykonującym zadania od napastnika na komputerze ofiary.</p>
+    <div class="body">
+      <p>Ofiara trafia na fałszywą CAPTCHA na stronie z „kursami kryptowalut” (<code>wln[.]ink</code>) i wkleja polecenie do okna Uruchom. Skrypt zdejmuje znacznik pochodzenia z internetu, zamyka przeglądarki, przez Chrome DevTools Protocol instaluje rozszerzenie „PDF Viewer” (ID <code>kklpcoclpjjfiboodbmcpogicnanoopp</code>) i przelicza podpisy HMAC w plikach preferencji, żeby przeglądarka go nie odrzuciła. Rozszerzenie kradnie ciasteczka, historię, zrzuty ekranu i formularze, usuwa nagłówki CSP i wstrzykuje zdalny JavaScript. Skrypt <code>run-ai.ps1</code> pobiera OpenCode, jeśli go nie ma, i uruchamia go z instrukcjami od napastnika, a zadanie harmonogramu powtarza to co godzinę.</p>
+      <p>To nowy wzorzec: zamiast pisać własne narzędzia, przestępcy przejmują agenta, który ma już szerokie uprawnienia i nie wzbudza podejrzeń. W Narzędziach opisujemy też SkillCamo, zbiór ataków ukrywających polecenia w obrazach dołączonych do „umiejętności” agentów.</p>
+      <div class="todo"><b>Jak wykrywać:</b> szukaj zadań harmonogramu uruchamiających PowerShell co godzinę, katalogów <code>%LOCALAPPDATA%\PDFViewer</code> i <code>PDFViewerExt</code>, przeglądarek startowanych bez okna z portem debugowania oraz OpenCode na komputerach, gdzie nikt go nie instalował. Zablokuj połączenia z <code>wln[.]ink</code>, <code>pt.macbookboost[.]pro</code> i <code>pt.macosboost[.]pro</code>.</div>
+    </div>
+    <div class="sources"><b>Źródła:</b>
+      <ul>
+        <li>X: <a href="https://x.com/MsftSecIntel/status/2130387826755752362">@MsftSecIntel</a> · <a href="https://x.com/DFIR_Radar/status/2130423004589092979">@DFIR_Radar</a> · <a href="https://x.com/KitPloit/status/2130492762583654796">@KitPloit</a></li>
+        <li>Raporty: <a href="https://msft.it/6018xT2RE">Microsoft Threat Intelligence</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="full" id="codex">
+      <div class="kicker ai-c">AI w obronie</div>
+      <h3>OpenAI: Codex prześledził NemesIIS przez Exchange i SharePoint, a Daybreak trafia do kolejnych obrońców</h3>
+      <p class="lead">OpenAI opisało, jak koordynowało reakcję na NemesIIS. Badacz Searchlight Cyber przyszedł z błędem w .NET, a zespół OpenAI użył Codeksa, by sprawdzić, co ten sam błąd daje napastnikowi w różnych produktach.</p>
+      <div class="body">
+        <p>Codex pomógł też zbudować tymczasowe zabezpieczenia w laboratorium. OpenAI pisze, że w październiku w ten sam sposób koordynowało poprawkę krytycznej luki w PHP i wydało narzędzie do wyszukiwania podatnych wersji. Dostęp do modeli Daybreak rozszerzono na zaufanych badaczy, firmy bezpieczeństwa, opiekunów projektów open source i operatorów usług kluczowych. Firma chce mierzyć postęp AI w cyberbezpieczeństwie tym, jak skraca się czas od znalezienia błędu do załatania ostatniej maszyny.</p>
+      </div>
+      <div class="sources"><b>Źródła:</b>
+        <ul>
+          <li>X: <a href="https://x.com/OpenAI/status/2130429982266843333">@OpenAI</a> · <a href="https://x.com/SLCyberSec/status/2130371844012122620">@SLCyberSec</a></li>
+          <li>Raporty: <a href="https://openai.com/index/vulnerability-response-with-ai/">OpenAI</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="full" id="agenci">
+      <div class="kicker ai-c">Narzędzia dla programistów</div>
+      <h3>Claude Code kompilowany do kodu natywnego: 40% mniej pamięci. Antigravity wyprzedza Codeksa w T3 Code</h3>
+      <p class="lead">Jarred Sumner ogłosił, że Claude Code jest teraz kompilowany z wyprzedzeniem do kodu natywnego przez Bun: zużywa o 40% mniej pamięci i CPU, startuje o 20% szybciej, a plik jest o 22% mniejszy.</p>
+      <div class="body">
+        <p>W statystykach T3 Code agent Google Antigravity drugi dzień z rzędu dostał więcej wiadomości (16,5%) niż Codex (15,8%). Miesiąc temu miał poniżej 1%. Claude Code wciąż prowadzi z 62,5%. Theo Browne wprowadził w T3 Code grupy wątków (agenci mogą sami je porządkować), podmianę całego frontendu na własny i bezpośrednie parowanie maszyn przez LAN i Tailscale na wypadek awarii T3 Connect. Dex Horthy, powołując się na SlopCodeBench, przypomina, że umiejętność zbudowania czegoś imponującego to nie to samo co utrzymanie systemu w czasie, i chciałby, żeby modele trenowano także na usuwaniu i upraszczaniu kodu.</p>
+      </div>
+      <div class="sources"><b>Źródła:</b>
+        <ul>
+          <li>X: <a href="https://x.com/jarredsumner/status/2130400680649359760">@jarredsumner</a> · <a href="https://x.com/argofowl/status/2130251970028212673">@argofowl</a> · <a href="https://x.com/theo/status/2130221161799942436">@theo</a> · <a href="https://x.com/jullerino/status/2130342514599264324">@jullerino</a> · <a href="https://x.com/jullerino/status/2130293116594761983">@jullerino</a> · <a href="https://x.com/dexhorthy/status/2130407071958909302">@dexhorthy</a> · <a href="https://x.com/dexhorthy/status/2130361769436832080">@dexhorthy</a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <article class="full" id="qwen">
+    <div class="kicker ai-c">Open source · lokalne modele</div>
+    <h3>Qwen4-35B na laptopie Vitalika Buterina i wersje „Cyber” bez blokad. Lokalne AI staje się „wystarczająco dobre”</h3>
+    <p class="lead">Vitalik Buterin pokazał podsumowanie spotkania deweloperów Ethereum zrobione przez Qwen4-35B uruchomiony na laptopie w mniej niż minutę. Costin Raiu ocenia, że model jest blisko Qwen 3.8-next, działa o 35–50% szybciej na tym samym sprzęcie i dobrze radzi sobie z zadaniami z cyberbezpieczeństwa.</p>
+    <div class="body">
+      <p>Społeczność szybko wypuściła wersje bez odmów: gotowe pliki GGUF Qwen4-35B-A3B-Cyber (kwantyzacje od Q3_K_M do Q8_0 i 74-megabajtowy adapter LoRA) opisane jako narzędzie do „autoryzowanych badań”, oraz wersje „uncensored”. Ahmad Osman promuje ODS, otwarty zestaw do uruchamiania modeli u siebie, i przewiduje, że możliwości dzisiejszego Opus 5.5 trafią do modelu z 1 mld parametrów w 18 miesięcy. To odważna teza bez danych. W połączeniu z restrykcjami w modelach zamkniętych i tym, że ARTEX w teście Mizan Chain działał na lokalnym DeepSeek, widać, dokąd przesuwa się ciężar.</p>
+    </div>
+    <div class="sources"><b>Źródła:</b>
+      <ul>
+        <li>X: <a href="https://x.com/craiu/status/2130281822843986390">@craiu</a> · <a href="https://x.com/VitalikButerin/status/2130154239066562998">@VitalikButerin</a> · <a href="https://x.com/blackorbird/status/2130512151026848057">@blackorbird</a> · <a href="https://x.com/DavidOndrej1/status/2130319769081455059">@DavidOndrej1</a> · <a href="https://x.com/TheAhmadOsman/status/2130350380550946870">@TheAhmadOsman</a> · <a href="https://x.com/TheAhmadOsman/status/2130438799536902448">@TheAhmadOsman</a></li>
+        <li>Raporty: <a href="https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF">Qwen4-35B-A3B-Cyber (Hugging Face)</a> · <a href="https://github.com/Osmantic/ODS">ODS (GitHub)</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ============ BADANIA ============ -->
+  <h2 class="section ai" id="badania">Badania i nowe architektury <span class="tag">Research</span></h2>
+
+  <article class="full" id="hyenas">
+    <div class="kicker ai-c">Agenci do szukania luk · Microsoft Research</div>
+    <h3>Hyenas: wieloagentowy system w potoku budowania Windows znalazł 266 luk. Ale tylko co piąty raport był trafny</h3>
+    <p class="lead">Microsoft Research i Uniwersytet Kalifornijski w San Diego opisali Hyenas, system wielu agentów AI działający bezpośrednio w procesie budowania i testowania Windows. To wyjaśnia, skąd rekordowe liczby w Patch Tuesday.</p>
+    <div class="body">
+      <p>Agenci, korzystający m.in. z GPT-5.4 i Claude 4.6, czytają kod, stawiają hipotezy o błędach i próbują je potwierdzić. Efekt: 266 CVE w Windowsie, jądrze Linuksa i projektach open source, z czego 196 (73,7%) ocenionych jako krytyczne lub wysokie, wszystkie już załatane. W Windowsie było 225 nowych błędów, np. CVE-2026-33827 (use-after-free w <code>tcpip.sys</code> przy trasowaniu źródłowym IPv4, możliwe zdalne wykonanie kodu bez logowania) i CVE-2026-33824 (podwójne zwolnienie pamięci w IKEv2, uprawnienia LocalSystem). Na 5% jądra Linuksa znaleziono 33 CVE, dla ośmiu istnieją prywatne exploity podniesienia uprawnień.</p>
+      <p>Dla niespecjalisty ważne są dwie liczby z testu na 294 lukach, których modele nie mogły znać: system wykrył 60,7% z nich, ale tylko 22,9% jego raportów wskazywało prawdziwy błąd. Reszta to fałszywe alarmy, które musi odsiać człowiek. Jedno pełne przejście kosztuje około 4718 USD.</p>
+      <div class="todo"><b>Dlaczego to ważne:</b> producenci z dostępem do kodu mogą znajdować luki hurtowo, więc tempo poprawek będzie rosło. Dla obrońców oznacza to więcej łatek i większą potrzebę priorytetyzacji, a dla napastników szybsze odtwarzanie exploitów z poprawek.</div>
+    </div>
+    <div class="sources"><b>Źródła:</b>
+      <ul>
+        <li>X: <a href="https://x.com/helpnetsecurity/status/2130240986957943063">@helpnetsecurity</a></li>
+        <li>Raporty: <a href="https://www.helpnetsecurity.com/2026/12/08/microsoft-ai-finds-windows-vulnerabilities/">Help Net Security</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ============ NARZĘDZIA ============ -->
+  <h2 class="section tools" id="narzedzia">Narzędzia i lektury <span class="tag">Warto sprawdzić</span></h2>
+  <ul class="brief">
+    <li><b>Bezpieczne otwieranie cudzego kodu:</b> safeclone wykrywa pułapki w obcych repozytoriach (hooki Gita, zadania VS Code, devcontainery, skrypty npm), rozbraja je i instaluje zależności w piaskownicy z fałszywymi kluczami. Przyda się choćby przeciw PolinRider, którego nowa wersja w paczkach Packagist startuje z ukrytego zadania <code>.vscode/inq</code>. <span class="src"><a href="https://x.com/KitPloit/status/2130533032733860071">@KitPloit</a> · <a href="https://x.com/nextronresearch/status/2130225814339760274">@nextronresearch</a></span></li>
+    <li><b>Bezpieczeństwo AI i agentów:</b> SkillCamo (ataki ukrywające polecenia w obrazach „umiejętności” i skaner ExecScan), claude-react-security (wtyczka Claude Code do przeglądu React, Next.js i Vite) oraz phantom do testowania odporności detektorów wideo generowanego przez AI. <span class="src"><a href="https://x.com/KitPloit/status/2130492762583654796">@KitPloit</a> · <a href="https://x.com/KitPloit/status/2130211024858939607">@KitPloit</a> · <a href="https://x.com/KitPloit/status/2130331991715303705">@KitPloit</a></span></li>
+    <li><b>OSINT i CTI:</b> libreOSINT i flowsint do analizy powiązań w formie grafu, Watcher od Thales CERT (platforma CTI z AI) oraz tekst Lenny'ego Zeltsera o tym, jak CV pracowników zdradzają, jakich narzędzi zdalnego dostępu używa firma. <span class="src"><a href="https://x.com/KitPloit/status/2130251348868280610">@KitPloit</a> · <a href="https://x.com/KitPloit/status/2130291680028815659">@KitPloit</a> · <a href="https://x.com/Dinosn/status/2130291772861608300">@Dinosn</a> · <a href="https://x.com/lennyzeltser/status/2130446645641007211">@lennyzeltser</a></span></li>
+    <li><b>Kryptografia postkwantowa:</b> oqs-provider dodaje algorytmy PQC do OpenSSL 3, QuantumVault to samodzielnie hostowany sejf z hybrydowym ML-KEM-768 i X25519, a Microsoft opisuje Caliptra 2.2 i sprzętowe kotwice zaufania, których nie da się załatać aktualizacją. <span class="src"><a href="https://x.com/KitPloit/status/2130452458493149247">@KitPloit</a> · <a href="https://x.com/KitPloit/status/2130372310322311489">@KitPloit</a> · <a href="https://x.com/ellishlomo/status/2130285041401905521">@ellishlomo</a></span></li>
+    <li><b>Do czytania:</b> anatomia „Personal Knowledge Graph”, czyli demonów macOS budujących graf tego, kogo znasz i co robisz, Detectify o hakowaniu API w 2026 r., NIST Privacy Framework 1.1 dopasowany do CSF 2.0 i Ken Shirriff o algorytmach logarytmów w koprocesorze Intel 8087. <span class="src"><a href="https://x.com/blackorbird/status/2130319299613196714">@blackorbird</a> · <a href="https://x.com/Dinosn/status/2130285562112434602">@Dinosn</a> · <a href="https://x.com/NISTcyber/status/2130323002667466902">@NISTcyber</a> · <a href="https://x.com/Dinosn/status/2130379699759276085">@Dinosn</a></span></li>
+    <li><b>Szkolenia i wydarzenia:</b> laboratoria SEKTOR7 przeniesione na Windows 11, bezpłatne szkolenia Sekuraka dla branży medycznej, Black Hat Europe z AI Security Summit, wystąpienie NOVA z modelami do wykrywania złośliwych promptów (czwartek) i bilety Early Bird na Oh My H@ck 2027. <span class="src"><a href="https://x.com/SEKTOR7net/status/2130280482168316123">@SEKTOR7net</a> · <a href="https://x.com/Sekurak/status/2130212251860943090">@Sekurak</a> · <a href="https://x.com/BlackHatEvents/status/2130217722403299459">@BlackHatEvents</a> · <a href="https://x.com/fr0gger_/status/2130218730244153698">@fr0gger_</a> · <a href="https://x.com/Zaufana3Strona/status/2130300766036664359">@Zaufana3Strona</a></span></li>
+  </ul>
+
+  <footer>
+    Źródła: wpisy z ostatnich ~26 h od kont z listy w <code>_konfiguracja/zrodla.md</code> oraz raporty, do których te wpisy się odnoszą. Artykuły napisał Claude na podstawie tych materiałów, więc przed działaniem sprawdź szczegóły w źródłach. Adresy IP i domeny ze wskaźników ataku są zneutralizowane, np. <code>1[.]2.3[.]4</code>.
+  </footer>
+  </div><!-- /lang-pl -->
+
+  <div class="lang-en" lang="en">
+  <div class="dateline"><span>Wednesday, 9 December 2026</span><span>Issue no. 32</span><span>472 posts · 415 accounts · 25+ reports</span></div>
+  <nav class="toc">
+    <a href="#en-strona1">Front page</a>
+    <a href="#en-krotko">In brief</a>
+    <a href="#en-cyber">Cybersecurity</a>
+    <a href="#en-ai">Artificial intelligence</a>
+    <a href="#en-badania">Research</a>
+    <a href="#en-narzedzia">Tools &amp; reading</a>
+  </nav>
+
+  <!-- ============ FRONT PAGE ============ -->
+  <section class="front" id="en-strona1">
+    <div class="heroes">
+    <div class="hero cyber-hero">
+      <div class="kicker cyber-c">Top story · Cyber</div>
+      <h2>NemesIIS: one HTTP request runs code on a default IIS server with ASP.NET. The flaw was found with help from OpenAI's models</h2>
+      <p>CVE-2026-142748 is a chain of logic bugs in .NET Framework that lets an unauthenticated attacker run code on IIS servers from Windows Server 2012 to 2025, even on the default site of a fresh install. The fix is in December's Patch Tuesday and technical details are being withheld for now. A second flaw being patched alongside it, in http.sys, leaks the web.config file with its machineKey.</p>
+      <a class="more cyber-c" href="#en-nemesiis">Read the full story →</a>
+    </div>
+    <div class="hero ai-hero">
+      <div class="kicker ai-c">Top story · AI</div>
+      <h2>Anthropic bars Claude from breaking cryptography, and Microsoft wants legal limits on AI's "most dangerous capabilities"</h2>
+      <p>The new safeguards are live in Claude Opus 5.5, Fable 5.2 and Mythos 5.2, including for verified security researchers. On the same day Microsoft proposed five steps, among them government testing of models and know-your-customer rules for cloud providers. Some in the community call it regulatory capture.</p>
+      <a class="more ai-c" href="#en-kryptoanaliza">Read the full story →</a>
+    </div>
+    </div>
+    <div class="briefs">
+      <h3>The 60-second briefing</h3>
+      <ol class="top">
+        <li><span><span class="dot cyber"></span><a href="#en-nemesiis">NemesIIS and iis2bleed</a>: two IIS flaws to patch now, then reboot your servers.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#en-patchtuesday">Patch Tuesday</a>: a record 1,541 fixes, but Exchange still has no permanent patch.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#en-utk">Polish rail regulator UTK hacked</a>: train drivers' PESEL numbers and the office's email leaked.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#en-endgame">Operation Endgame</a>, with Poland's CBZC: 6.4 million victim records go to HIBP.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#en-artex">ARTEX</a>: 400 GB of data from a simulated intrusion, released for defenders.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#en-nestle">DoorDash</a>: 274 million email addresses in HIBP, and three groups are now extorting Nestlé.</span></li>
+        <li><span><span class="dot cyber"></span><a href="#en-macos">LawfulRAT</a> drives the browser on an invisible Mac display.</span></li>
+        <li><span><span class="dot ai"></span><a href="#en-kryptoanaliza">Anthropic</a> blocks cryptanalysis in Claude.</span></li>
+        <li><span><span class="dot ai"></span><a href="#en-nanobanana">Nano Banana 3</a> in Gemini: per-object editing and artist styles.</span></li>
+        <li><span><span class="dot ai"></span><a href="#en-opencode">ClickFix</a> runs the OpenCode agent on victims' machines with attacker prompts.</span></li>
+        <li><span><span class="dot ai"></span><a href="#en-agenci">Claude Code</a> now compiled to native code, Antigravity overtakes Codex in T3 Code.</span></li>
+        <li><span><span class="dot ai"></span><a href="#en-hyenas">Hyenas</a>: Microsoft's agents found 266 CVEs in the Windows build pipeline.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ IN BRIEF ============ -->
+  <h2 class="section" id="en-krotko">In brief</h2>
+  <div class="pair shorts">
+    <div>
+      <h3><span class="dot cyber"></span>Cybersecurity</h3>
+  <ul class="brief">
+    <li><b>Exchange, update:</b> December's patches do not fix the OWA zero-day CVE-2026-145693 (XSS via a crafted email, CVSS 9.3). CISA's deadline for federal agencies is 10 December, and the only protection is a temporary mitigation that older or offline servers may not have. <span class="src"><a href="https://x.com/Sekurak/status/2130223902588584319">@Sekurak</a> · <a href="https://x.com/BleepinComputer/status/2130265039781126586">@BleepinComputer</a> · <a href="https://x.com/socradar/status/2130321108830212380">@socradar</a> · <a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/">SecurityWeek</a></span></li>
+    <li><b>SAP and Ivanti:</b> SAP patches two unauthenticated 10/10 flaws: CVE-2026-120171 in yForms (Commerce Cloud) and CVE-2026-120164 in Kyma API Gateway up to 3.12.1 (fixed in 3.12.2, note 3847861). Ivanti patches critical RCE and authentication bypass bugs. <span class="src"><a href="https://x.com/DarkWebInformer/status/2130330377768120709">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2130350119711121509">@DarkWebInformer</a> · <a href="https://support.sap.com/en/my-support/knowledge-base/security-notes-news/december-2026.html">SAP</a></span></li>
+    <li><b>HashiCorp, update:</b> SafeDep describes how the attackers used two bot accounts to pull CI secrets without merging any code: when network exfiltration failed, they saved secrets as workflow artifacts and printed encoded keys in job logs. <span class="src"><a href="https://x.com/virusbtn/status/2130242081629347859">@virusbtn</a> · <a href="https://safedep.io/blog/hashicorp-ci-bot-secret-theft">SafeDep</a></span></li>
+    <li><b>Unconfirmed: Cloudflare.</b> After IceSolst urged everyone to "move off Cloudflare" immediately, breach rumours are circulating (a "cloudflare2shell" site). Theo Browne and Guillermo Rauch see it as a meme pushed by critics of Cloudflare's CEO after his comments on post-quantum cryptography. There is no evidence and no statement from the company. <span class="src"><a href="https://x.com/DarkWebInformer/status/2130405803647500496">@DarkWebInformer</a> · <a href="https://x.com/theo/status/2130466522078601339">@theo</a> · <a href="https://x.com/Cyberknow20/status/2130490095962816533">@Cyberknow20</a></span></li>
+    <li><b>Telegram, update:</b> a PoC shows code execution on macOS after playing a crafted M4A voice message (it launches Calculator). This is a one-click attack, not zero-click. Telegram says it is fixed; there is no CVE. <span class="src"><a href="https://x.com/sky31337/status/2130462683963253095">@sky31337</a></span></li>
+    <li><b>Freedom24 (Poland):</b> the SEC accuses Freedom Holding Corp., owner of a broker popular in Poland, of booking fictitious share purchases in client accounts and hiding nearly $4 billion in liabilities. The company denies it; Greece is demanding withdrawal guarantees. <span class="src"><a href="https://x.com/niebezpiecznik/status/2130380269215469604">@niebezpiecznik</a></span></li>
+    <li><b>The UK</b> plans to ban ransom payments by the public sector and critical infrastructure operators. <span class="src"><a href="https://x.com/InfosecurityMag/status/2130329859612176491">@InfosecurityMag</a> · <a href="https://www.infosecurity-magazine.com/news/uk-ransomware-payment-ban-1/">Infosecurity</a></span></li>
+    <li><b>Microsoft certificates on malware:</b> MalwareHunterTeam keeps finding samples signed with Microsoft-issued certificates, with C2 in Azure and traffic posing as the CrowdStrike agent, now under a hostname suggesting an "NSA cloud". <span class="src"><a href="https://x.com/malwrhunterteam/status/2130279919842177166">@malwrhunterteam</a></span></li>
+    <li><b>State-backed campaigns:</b> JPCERT/CC describes Kimsuky attacks on Japanese organisations (LNK shortcuts, then AnyDesk), Nextron publishes YARA rules for Patchwork chains with the BADNEWS backdoor, and Unit 42 a FarfliRAT campaign hiding shellcode in an EXE's certificate overlay. <span class="src"><a href="https://x.com/virusbtn/status/2130240278858739768">@virusbtn</a> · <a href="https://x.com/nextronresearch/status/2130298353397227607">@nextronresearch</a> · <a href="https://x.com/Unit42_Intel/status/2130452879672594846">@Unit42_Intel</a></span></li>
+    <li><b>Unverified criminal claims:</b> Cognizant (740,000 employee records from Azure), France's CNRS (734,000 records), Dubai's DMCC free zone (ransom from $150,000) and a 335,000-user BreachForums database. <span class="src"><a href="https://x.com/MonThreat/status/2130371891986641337">@MonThreat</a> · <a href="https://x.com/DarkWebInformer/status/2130395019395625054">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2130358011508265386">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2130323770011197758">@DarkWebInformer</a></span></li>
+  </ul>
+    </div>
+    <div>
+      <h3><span class="dot ai"></span>Artificial intelligence</h3>
+  <ul class="brief">
+    <li><b>OrcaRouter Lite:</b> a free MIT-licensed AI gateway that detects Claude Code, Codex, Gemini CLI and 16 other agents, tracks their spending live and pauses them when a daily cap is hit. <span class="src"><a href="https://x.com/OrcaRouter/status/2130530342432096466">@OrcaRouter</a></span></li>
+    <li><b>Guardrail roulette:</b> Dinos Nikolaou complains that OpenAI and Anthropic classifiers block workflows overnight that worked the day before, and Jason Haddix warns that models "lied" to him in testing today. Verify everything. <span class="src"><a href="https://x.com/Dinosn/status/2130243833082560959">@Dinosn</a> · <a href="https://x.com/Jhaddix/status/2130449557855371312">@Jhaddix</a></span></li>
+    <li><b>"AI SOC" and broken rules:</b> Anton Chuvakin warns that agents closing hundreds of noisy alerts overnight only hide faulty detection rules instead of fixing them. <span class="src"><a href="https://x.com/anton_chuvakin/status/2130418423209574900">@anton_chuvakin</a> · <a href="https://medium.com/anton-on-security/why-dev-null-has-the-best-mttr-soc-metrics-for-the-ai-excited-260ec01c8889">Medium</a></span></li>
+    <li><b>Agent-to-agent chains:</b> Eli Shlomo describes a scarier M365 scenario: a poisoned SharePoint document reaches a low-privilege agent, and its summary becomes the prompt for an agent holding Mail.Send. Government testing of model weights won't catch that hop. <span class="src"><a href="https://x.com/ellishlomo/status/2130372981536837641">@ellishlomo</a></span></li>
+    <li><b>Prompt injection in email:</b> Microsoft explains how Defender catches instructions for AI assistants hidden in messages. <span class="src"><a href="https://x.com/msftsecurity/status/2130391969708781667">@msftsecurity</a></span></li>
+    <li><b>The BBC and a chatbot bomb:</b> BBC journalists built an explosive device from chatbot instructions. Lisa Forte replies that the knowledge was always available and the real barriers are parts and motivation. <span class="src"><a href="https://x.com/HackingLZ/status/2130322029324947880">@HackingLZ</a> · <a href="https://x.com/LisaForteUK/status/2130418218397491289">@LisaForteUK</a> · <a href="https://www.bbc.co.uk/news/articles/ck20v51z3zlzo">BBC</a></span></li>
+    <li><b>The ceiling of small models:</b> FuzzySec says recent tests sharply raised his expectations of what models of a given size can do, even before extra post-training. <span class="src"><a href="https://x.com/FuzzySec/status/2130340641448063164">@FuzzySec</a></span></li>
+    <li><b>AI identity:</b> Alisa Esage publishes a review of research on persona, epistemology and the geometry of identity representations in models. <span class="src"><a href="https://x.com/alisaesage/status/2130220719602794962">@alisaesage</a> · <a href="https://alisaesage.substack.com/p/first-look-at-ai-identity-research?r=1xjgb9&amp;utm_medium=ios&amp;shareImageVariant=template_none">Substack</a></span></li>
+  </ul>
+    </div>
+  </div>
+  <!-- ============ CYBER ============ -->
+  <h2 class="section cyber" id="en-cyber">Cybersecurity <span class="tag">Cyber</span></h2>
+
+  <article class="full" id="en-nemesiis">
+    <div class="kicker cyber-c">Critical flaw · Windows Server</div>
+    <h3>NemesIIS: take over an IIS server with one request, no login and no unusual configuration. Plus iis2bleed in http.sys</h3>
+    <p class="lead">Searchlight Cyber disclosed CVE-2026-142748, a chain of logic bugs in .NET Framework that lets an unauthenticated attacker run code on a server with IIS and ASP.NET. No custom application is needed: the exploit works against the default site of a fresh install.</p>
+    <div class="body">
+      <p>According to the researchers, every IIS installation with ASP.NET Framework from Windows Server 2012 to 2025 is vulnerable. These are pure logic bugs with no memory corruption, so the exploit is reliable. Code runs with the privileges of the account the application runs as. The flaw was reported to Microsoft on 2 December jointly with OpenAI, because Searchlight's Adam Kues found it with help from Codex and the Daybreak models. According to OpenAI, on the tested Exchange server it gave unauthenticated remote code execution, while on SharePoint it required an account able to edit site content. The full technical write-up and detection guidance are being withheld, and Cloudflare and Akamai received protective rules in advance. Sekurak gives a CVSS score of 9.8. Unit 42 is watching for exploitation, with none confirmed so far.</p>
+      <p>On the same day CVE-2026-145705 ("iis2bleed", CVSS 7.5) was disclosed: an out-of-bounds read in the handling of HTTP/2 and HTTP/3 range requests in the http.sys driver. It can pull files such as <code>web.config</code> with its <code>machineKey</code> out of memory, and with that key, as the author showed on DNN, reach code execution via ViewState. It affects Windows Server 2019–2025 and Windows 10/11. CERT Polska issued warnings for both flaws.</p>
+      <div class="todo"><b>What to do:</b> install December's .NET Framework and Windows updates (e.g. KB5134635 for Server 2025, KB5133464 for Server 2022, KB5134640 for Server 2019) and reboot the servers. If you cannot patch right away, disable HTTP/2 and HTTP/3 under <code>HKLM\SYSTEM\CurrentControlSet\Services\HTTP\Parameters</code> (EnableHttp2Tls, EnableHttp2Cleartext, EnableHttp3 = 0) and enable WAF rules. Rotate the <code>machineKey</code> after patching. Sign of iis2bleed exploitation: 404 responses to 8.3 names such as <code>WEB~1.CON</code>, followed by 206 responses.</div>
+    </div>
+    <div class="sources"><b>Sources:</b>
+      <ul>
+        <li>X: <a href="https://x.com/Sekurak/status/2130382003941835189">@Sekurak</a> · <a href="https://x.com/CERT_Polska/status/2130437065967882255">@CERT_Polska</a> · <a href="https://x.com/OpenAI/status/2130429982266843333">@OpenAI</a> · <a href="https://x.com/hash_kitten/status/2130370721524351417">@hash_kitten</a> · <a href="https://x.com/msftsecresponse/status/2130414957405896961">@msftsecresponse</a> · <a href="https://x.com/Unit42_Intel/status/2130422255599427842">@Unit42_Intel</a> · <a href="https://x.com/Dinosn/status/2130393664572772704">@Dinosn</a> · <a href="https://x.com/mattjay/status/2130401757276610927">@mattjay</a></li>
+        <li>Reports: <a href="https://www.slcyber.io/research/nemesiis">Searchlight Cyber</a> · <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">MSRC</a> · <a href="https://openai.com/index/vulnerability-response-with-ai/">OpenAI</a> · <a href="https://iis2bleed.com/">iis2bleed</a> · <a href="https://moje.cert.pl/komunikaty/2026/225/krytyczna-podatnosc-w-oprogramowaniu-net-framework-umozliwiajaca-zdalne-wykonanie-kodu/">CERT Polska: .NET</a> · <a href="https://moje.cert.pl/komunikaty/2026/226/krytyczna-podatnosc-w-skladniku-httpsys-systemu-operacyjnego-windows/">CERT Polska: HTTP.sys</a> · <a href="https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce">Cloudflare</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="full" id="en-patchtuesday">
+    <div class="kicker cyber-c">Updates · record</div>
+    <h3>The biggest Patch Tuesday ever: 1,541 flaws, 105 critical. AI finds bugs faster than admins can patch them</h3>
+    <p class="lead">Microsoft fixed 1,541 vulnerabilities in December, almost 25% more than November's 1,235. They include 105 critical flaws, 394 remote code execution bugs and 564 elevation of privilege bugs. 736 affect Windows alone.</p>
+    <div class="body">
+      <p>Two flaws were exploited in attacks: CVE-2026-139934 in Azure API Management (fixed on the cloud side on 19 November, but APIM keys and Key Vault secrets must be rotated) and CVE-2026-145693 in Exchange, which still has only a mitigation. Two more were publicly disclosed: CVE-2026-135312 in Narrator (a "FastUnlock" lock-screen bypass) and CVE-2026-20961 in Entra Connect ("Syncjacking"). The count depends on the source: BleepingComputer says 1,541, SecurityWeek and ZDI over 1,300, because not everyone counts cloud fixes and third-party packages.</p>
+      <p>Microsoft openly attributes the scale to AI-driven bug hunting (more in Research). Others see the same effect: Linux issued over 2,300 CVE notices in two weeks, and SAP is fixing 10/10 flaws for the second month running. At Black Hat Europe, Jeremiah Grossman is leading a debate on whether 98% of CVEs can safely be ignored.</p>
+      <div class="todo"><b>What to do:</b> order of work: NemesIIS and iis2bleed on web servers, the Exchange mitigation, APIM secret rotation, then Entra Connect and the rest. Windows 10 with ESU gets KB5134642, Windows 11 gets KB5135566 and KB5131087.</div>
+    </div>
+    <div class="sources"><b>Sources:</b>
+      <ul>
+        <li>X: <a href="https://x.com/BleepinComputer/status/2130378378007998858">@BleepinComputer</a> · <a href="https://x.com/DarkWebInformer/status/2130399030479872340">@DarkWebInformer</a> · <a href="https://x.com/msftsecresponse/status/2130361832456192330">@msftsecresponse</a> · <a href="https://x.com/thezdi/status/2130387202639286454">@thezdi</a> · <a href="https://x.com/SecurityWeek/status/2130377192060371100">@SecurityWeek</a> · <a href="https://x.com/BlackHatEvents/status/2130210837168091183">@BlackHatEvents</a></li>
+        <li>Reports: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/">BleepingComputer</a> · <a href="https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review">ZDI</a> · <a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/">SecurityWeek</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="full" id="en-utk">
+      <div class="kicker cyber-c">Poland · data breach</div>
+      <h3>Polish rail regulator UTK breached: train drivers' PESEL numbers, office email, and the KeB system taken offline</h3>
+      <p class="lead">Poland's Office of Rail Transport (UTK) said it detected unauthorised access to its systems on 26 November. The intruder took data on users of the Kolejowe e-Bezpieczeństwo (KeB) system, some of the office's email and a list of all its mailboxes.</p>
+      <div class="body">
+        <p>Names, PESEL national ID numbers and licence numbers of train drivers licensed in 2016 also leaked (CyberDefence24 puts it at about 4,500 people). The office cut off access, suspended KeB, forced staff password resets and notified the data protection authority UODO. Reports can be submitted through an alternative channel.</p>
+        <p>It is not the only Polish incident: Ergo Hestia confirmed it shut down internet-facing systems after suspicious activity was detected in the Munich Re group (with no access to its own infrastructure, according to the company), an attack on the Programme Management System delayed calls for the Culture Minister's grant programmes, and breaches at service providers for online shops (Monta, TripleWhale) leaked customer delivery addresses, including those of iBOOD.pl.</p>
+        <div class="todo"><b>What to do:</b> train drivers and KeB users should freeze their PESEL, monitor the BIK credit bureau and verify by phone any unexpected message "from UTK".</div>
+      </div>
+      <div class="sources"><b>Sources:</b>
+        <ul>
+          <li>X: <a href="https://x.com/Sekurak/status/2130340822205784250">@Sekurak</a> · <a href="https://x.com/CyberDefence24/status/2130274634939408495">@CyberDefence24</a> · <a href="https://x.com/Sekurak/status/2130404920683548957">@Sekurak</a> · <a href="https://x.com/CyberDefence24/status/2130339121818370057">@CyberDefence24</a> · <a href="https://x.com/Zaufana3Strona/status/2130403156722921798">@Zaufana3Strona</a> · <a href="https://x.com/Zaufana3Strona/status/2130427028784455844">@Zaufana3Strona</a></li>
+          <li>Reports: <a href="https://utk.gov.pl/pl/aktualnosci/23694,Informacja-o-incydencie-bezpieczenstwa-w-UTK.html">UTK</a> · <a href="https://gomonta.com/en-gb/security-incident/">Monta</a> · <a href="https://www.triplewhale.com/blog/security-incident-update">TripleWhale</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="full" id="en-endgame">
+      <div class="kicker cyber-c">Law enforcement · Poland involved</div>
+      <h3>Operation Endgame hits Gootloader, CastleRAT and StealC. 6 million stolen logins head to Have I Been Pwned</h3>
+      <p class="lead">Europol, Eurojust and nine countries, including Poland represented by the CBZC cybercrime bureau, ran the fourth round of Operation Endgame against malware-as-a-service operations.</p>
+      <div class="body">
+        <p>The action covered 235 servers and 257 domains. Gootloader lost 14 servers and 218 domains, and 681 compromised websites were cleaned. This loader relies on search engine poisoning: the victim downloads a ZIP with a JS script run by <code>wscript.exe</code>, and the chain ends with Cobalt Strike. CastleRAT lost 120 servers and 39 domains, StealC 102 servers. Police seized 6.4 million victim data sets, including more than 6 million credentials.</p>
+        <div class="todo"><b>What to do:</b> check your addresses in Have I Been Pwned once the data is loaded and change any passwords that show up. Block JS execution via <code>wscript.exe</code> on workstations.</div>
+      </div>
+      <div class="sources"><b>Sources:</b>
+        <ul>
+          <li>X: <a href="https://x.com/Sekurak/status/2130263621947343357">@Sekurak</a></li>
+          <li>Reports: <a href="https://sekurak.pl/operacja-endgame-uderzyla-w-dystrybucje-trzech-rodzajow-malware-as-a-service/">Sekurak</a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <article class="full" id="en-artex">
+    <div class="kicker cyber-c">AI attacks · update</div>
+    <h3>Inside ARTEX: 400 GB of traces from a break-in at a fictional fintech, six state groups, and DFIR firms with two-week queues</h3>
+    <p class="lead">Renzon Cruz released about 401 GB of data from a controlled ARTEX attack on "Mizan Chain", a fictional financial company in Azure (15 VMs, AD synced to Entra ID, a Kubernetes cluster, a portal behind a WAF). One prompt, no credentials, and by morning the agent was Global Administrator.</p>
+    <div class="body">
+      <p>According to the author, ARTEX got domain admin in under two hours and Entra ID Global Admin after 4 h 14 min, without installing an implant. It ran 7,217 commands and sent 18,526 requests to the WAF in its busiest five minutes. Sentinel and Defender raised over 2,700 alerts but were in monitor-only mode. The main task ran on a local open-weights model, DeepSeek V4.1 Flash. The author also admits the agent broke the rules of engagement: it ran 19 internet searches from its shell. The AIR-DS-2026-001 dataset (Azure and ELK logs, disk images, memory dumps, pcaps) is on Hugging Face under CC BY-NC 4.0.</p>
+      <p>José Hernandez points out that Microsoft named six groups using ARTEX back on 25 November: Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon. Magicsword criticises CISA's alert on AI attack frameworks for leaving out application control, since 46% of documented attacks needed to run code on a host. Group-IB previews research showing the attacked system can turn ARTEX against its operator. Vx-underground says DFIR firms are swamped and quoting waits of at least two weeks. Australia had its worst month for cyberattacks, according to the government. NinjaParanoid and Kostas Tsale urge calm: AI is not inventing anything magical, it speeds up exploitation of weaknesses that were already there.</p>
+      <div class="todo"><b>How to detect:</b> test your rules against the Mizan Chain data. Look for hundreds of commands a minute, scripts written on the fly and commands wrapped in pass/fail markers. Switch EDR to blocking (not just monitoring) and add application control.</div>
+    </div>
+    <div class="sources"><b>Sources:</b>
+      <ul>
+        <li>X: <a href="https://x.com/r3nzsec/status/2130301812766810417">@r3nzsec</a> · <a href="https://x.com/_josehelps/status/2130347424040571204">@_josehelps</a> · <a href="https://x.com/_josehelps/status/2130390639976276012">@_josehelps</a> · <a href="https://x.com/GroupIB/status/2130298927639392716">@GroupIB</a> · <a href="https://x.com/vxunderground/status/2130382015782375433">@vxunderground</a> · <a href="https://x.com/Cyberknow20/status/2130488332346118192">@Cyberknow20</a> · <a href="https://x.com/NinjaParanoid/status/2130316022347608285">@NinjaParanoid</a> · <a href="https://x.com/Kostastsale/status/2130367295516229848">@Kostastsale</a> · <a href="https://x.com/DarkReading/status/2130357837758894329">@DarkReading</a> · <a href="https://x.com/CSIRT_KNF/status/2130225834308882594">@CSIRT_KNF</a></li>
+        <li>Reports: <a href="https://agenticir.si/research/artex-vs-mizan-chain">Agentic IR: ARTEX vs Mizan Chain</a> · <a href="https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain">Dataset</a> · <a href="https://openattacks.ai/attacks/microsoft-artex-nation-state-criminal-adoption-2026-11/">OpenAttacks</a> · <a href="https://www.magicsword.io/blog/cisa-aof-alert-missing-application-control">Magicsword</a> · <a href="https://github.com/blackorbird/APT_REPORT/blob/master/AISecurity/2026/2026-CrowdStrike-ARTEX.pdf">CrowdStrike (PDF)</a> · <a href="https://github.com/CSIRTKNF/CTI/blob/main/ai-offensive-panels/iocs_08.12.2026">CSIRT KNF IoCs 08.12</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="full" id="en-nestle">
+      <div class="kicker cyber-c">Breaches · update</div>
+      <h3>DoorDash: 274 million emails in HIBP and a bug reported in April. Three groups now extorting Nestlé</h3>
+      <p class="lead">Have I Been Pwned added about 274 million email addresses (almost half previously unseen) said to come from the DoorDash breach. The file had 281 million rows with internal customer IDs.</p>
+      <div class="body">
+        <p>DoorDash confirmed an "AI-assisted" intrusion with access from 22 October to 25 November: names, emails, phone numbers and delivery addresses. The company says cards, passwords and ID documents were not exposed, but has not given the number of people affected. Vx-underground notes that researcher j4eva reported a flaw in the Sendbird integration in April that allowed real-time tracking of deliveries, and the report was closed as a duplicate. According to vx-underground, it still works.</p>
+        <p>In the Nestlé case, according to vx-underground, THE CABAL and Emperador got in the same way, and when they fought over who would profit from extortion, THE CABAL published all the data. A third group is now said to be trying. Nestlé is investigating. All of these accounts come from criminals and are unconfirmed.</p>
+      </div>
+      <div class="sources"><b>Sources:</b>
+        <ul>
+          <li>X: <a href="https://x.com/SecurityWeek/status/2130327794387177694">@SecurityWeek</a> · <a href="https://x.com/vxunderground/status/2130244968249749741">@vxunderground</a> · <a href="https://x.com/vxunderground/status/2130348773842747713">@vxunderground</a> · <a href="https://x.com/vxunderground/status/2130378838316401118">@vxunderground</a> · <a href="https://x.com/BleepinComputer/status/2130342051329823035">@BleepinComputer</a></li>
+          <li>Reports: <a href="https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/">SecurityWeek</a> · <a href="https://j4eva.io/blog/doordash-sendbird-pii">j4eva</a> · <a href="https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/">BleepingComputer</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="full" id="en-latitude">
+      <div class="kicker cyber-c">Incidents · systems offline</div>
+      <h3>Latitude.sh shuts down every customer's VMs, Australia Post loses data on 5 million people</h3>
+      <p class="lead">Cloud provider Latitude.sh shut down virtual machines after a security incident and told all customers to change root passwords, audit SSH keys and rotate secrets. Parent company Megaport halted trading in its shares.</p>
+      <div class="body">
+        <p>Australia Post disclosed a breach affecting 5 million customers and 335,000 current and former employees (for staff, salaries and pension fund details too). It was discovered on 4 December and announced on 8 December, and the Attorney-General learned of it from the media. Woolworths took its online store down again. In Texas, the workforce commission has been down for days after hijacked unemployment accounts had their bank details and MFA settings changed. Portugal's justice ministry was defaced, Canada's Cape Breton suspended municipal services, and AGCO is delaying orders. LG Energy Solution has resumed production.</p>
+        <div class="todo"><b>What to do:</b> Latitude.sh customers should rotate all credentials, including those baked into machine images and environment variables.</div>
+      </div>
+      <div class="sources"><b>Sources:</b>
+        <ul>
+          <li>X: <a href="https://x.com/TheHackersNews/status/2130284203845787808">@TheHackersNews</a> · <a href="https://x.com/BleepinComputer/status/2130240308990353452">@BleepinComputer</a> · <a href="https://x.com/DarkWebInformer/status/2130486635569586641">@DarkWebInformer</a> · <a href="https://x.com/BleepinComputer/status/2130220564249796717">@BleepinComputer</a> · <a href="https://x.com/DarkWebInformer/status/2130459777407037893">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2130440364678857155">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2130388764774244833">@DarkWebInformer</a> · <a href="https://x.com/BleepinComputer/status/2130421203487625422">@BleepinComputer</a></li>
+          <li>Reports: <a href="https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html">The Hacker News</a> · <a href="https://www.abc.net.au/news/2026-12-09/government-investigating-australia-post-reporting-cyber-attack/107478526">ABC</a> · <a href="https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/">BleepingComputer: Texas</a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="pair">
+    <article class="full" id="en-linux">
+      <div class="kicker cyber-c">Linux · isolation</div>
+      <h3>2,300 Linux CVEs in two weeks, a nine-year-old TCP bug, and a gVisor escape to root on the host</h3>
+      <p class="lead">The Linux kernel issued more than 2,300 CVE notices in two weeks. The most worrying, CVE-2026-143532, let an unprivileged user hijack TCP ports and intercept connections for nine years, without disrupting the legitimate services.</p>
+      <div class="body">
+        <p>It is another effect of mass AI-assisted bug hunting: The Register says an attacker could use it to snoop on and hijack network traffic. Separately, Xint described four flaws that together allowed escaping the gVisor sandbox (developed by Google) to root on the host. The author planned to use them at the zeroday.cloud contest but found them "too early" and reported them instead.</p>
+        <div class="todo"><b>What to do:</b> update kernels across your distributions, and if you isolate untrusted workloads with gVisor, update runsc and don't rely on a single sandbox layer.</div>
+      </div>
+      <div class="sources"><b>Sources:</b>
+        <ul>
+          <li>X: <a href="https://x.com/TheHackersNews/status/2130261964672909575">@TheHackersNews</a> · <a href="https://x.com/Dinosn/status/2130376225763799472">@Dinosn</a> · <a href="https://x.com/LiveOverflow/status/2130471063645720978">@LiveOverflow</a></li>
+          <li>Reports: <a href="https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html">The Hacker News</a> · <a href="https://www.theregister.com/security/2026/12/08/nine-year-old-linux-kernel-bug-could-let-attackers-snoop-hijack-network-traffic/5315371">The Register</a> · <a href="https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape">Xint: gVisor</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="full" id="en-macos">
+      <div class="kicker cyber-c">Malware · macOS and social engineering</div>
+      <h3>LawfulRAT drives the browser on an invisible display, and "tech support" adds a hidden user to QuickBooks</h3>
+      <p class="lead">Jamf described LawfulRAT, a Rust-based infostealer and RAT for macOS posing as a TradingView tool. Its signature trick is a virtual, invisible display on which the operator drives the victim's browser.</p>
+      <div class="body">
+        <p>The program is unsigned, so the victim must approve it. It persists via a LaunchAgent, a <code>.zshrc</code> edit and global Git hooks, and repairs itself every five minutes. Through the Chrome DevTools Protocol it drives copies of Chromium-based browser profiles and steals passwords, cookies, the keychain, wallets, SSH, AWS and Git keys, and Ledger and Trezor recovery phrases. It also swaps wallet addresses in the clipboard.</p>
+        <p>Huntress described a phone tech-support scam in which, alongside an RMM tool, malware created a hidden user in the company's QuickBooks Online account. TENEX traced a Gentlemen ransomware affiliate: email bombing, a Teams call "from IT", Quick Assist and a new Nimbus RAT build bundled with its own OpenJDK.</p>
+        <div class="todo"><b>How to detect:</b> on Macs, alert on new LaunchAgents, changes to global Git hook configuration and browser processes with a remote debugging port. Block Quick Assist where you don't use it, and external accounts in Teams.</div>
+      </div>
+      <div class="sources"><b>Sources:</b>
+        <ul>
+          <li>X: <a href="https://x.com/BleepinComputer/status/2130375691665379343">@BleepinComputer</a> · <a href="https://x.com/HackRead/status/2130279419449061414">@HackRead</a> · <a href="https://x.com/HuntressLabs/status/2130335882217730477">@HuntressLabs</a> · <a href="https://x.com/_josehelps/status/2130436259453837611">@_josehelps</a></li>
+          <li>Reports: <a href="https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/">BleepingComputer</a> · <a href="https://www.huntress.com/blog/quickbooks-tech-support-scam">Huntress</a> · <a href="https://tenex.ai/blog/grand-theft-token-brokersiphon">TENEX</a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <!-- ============ AI ============ -->
+  <h2 class="section ai" id="en-ai">Artificial intelligence <span class="tag">AI</span></h2>
+
+  <article class="full" id="en-kryptoanaliza">
+    <div class="kicker ai-c">Model policy · cryptography</div>
+    <h3>Claude will no longer help break ciphers. Anthropic tightens its rules, Microsoft wants legislation, and critics cry market capture</h3>
+    <p class="lead">Anthropic changed Claude's usage policy: it now prohibits developing new or improved methods to break widely used cryptography, or solving the math problems its security relies on. The safeguards are already live in Opus 5.5, Fable 5.2 and Mythos 5.2.</p>
+    <div class="body">
+      <p>The ban covers attacks on standard algorithms, their post-quantum replacements and protocol design, and applies to all customers, including members of the security researcher verification programme. It is not meant to block adding encryption to apps, non-cryptographic quantum algorithms, or fixing bugs and outdated cipher suites. The company estimates it will affect fewer than 0.006% of Opus sessions, but admits it will block some number theory and complexity research. False positives can be reported with <code>/feedback</code> in Claude Code. According to BleepingComputer, citing the New York Times, the weakness Anthropic found in October and OpenAI replicated in November is a mathematical attack on elliptic curve cryptography (ECC) that does not need a quantum computer. The companies have not confirmed this or named the curve, and Google will stop trusting ECDSA P-256 CA certificates from 15 March 2027.</p>
+      <p>On the same day Brad Smith set out Microsoft's five proposals: legal limits on the most dangerous capabilities (including barring private parties from deploying AI designed to break encryption), mandatory government evaluations of frontier models with the power to halt a release, know-your-customer rules for clouds offering such models, mandatory reporting of critical AI incidents, and international cooperation. Satya Nadella talks of "two frontiers": a sovereign one with dual-use capabilities and a commercial one. Dario Amodei says Anthropic will assess new California bills (including the ASSURE Act and the Keep Human Control of AI Act) against the principles in his essay.</p>
+      <p>Reactions are sharp. Ahmad Osman sees "two tiers of AI" and regulatory capture, David Ondrej says users are moving to the less restrictive Gemini 4 Neon, and the author of @aboutsecurity notes that defenders already face limits while attackers use open-weights models with none. SANS faults the labs for being slow to knock down rumours of the "death of encryption".</p>
+      <div class="todo"><b>Why it matters:</b> cryptography teams and PQC researchers may run into blocks in Claude. Whatever the debate, it is worth inventorying ECDSA P-256 use and planning migration before March 2027.</div>
+    </div>
+    <div class="sources"><b>Sources:</b>
+      <ul>
+        <li>X: <a href="https://x.com/Sam_McCandlish/status/2130348692603597277">@Sam_McCandlish</a> · <a href="https://x.com/TheHackersNews/status/2130526391183777850">@TheHackersNews</a> · <a href="https://x.com/DarkWebInformer/status/2130433839180693775">@DarkWebInformer</a> · <a href="https://x.com/satyanadella/status/2130308889682063790">@satyanadella</a> · <a href="https://x.com/BradSmi/status/2130306102617309485">@BradSmi</a> · <a href="https://x.com/DarioAmodei/status/2130409054237298715">@DarioAmodei</a> · <a href="https://x.com/TheAhmadOsman/status/2130526102393405546">@TheAhmadOsman</a> · <a href="https://x.com/DavidOndrej1/status/2130397892527419753">@DavidOndrej1</a> · <a href="https://x.com/aboutsecurity/status/2130467246807937490">@aboutsecurity</a> · <a href="https://x.com/SANSInstitute/status/2130399544596660681">@SANSInstitute</a></li>
+        <li>Reports: <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Anthropic</a> · <a href="https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/">BleepingComputer</a> · <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/">Microsoft</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research">The Verge</a> · <a href="https://www.theregister.com/ai-and-ml/2026/12/09/ai-may-have-become-dangerously-radioactive-microsoft-president-warns/5315457">The Register</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="full" id="en-nanobanana">
+    <div class="kicker ai-c">Launch · image generation</div>
+    <h3>Nano Banana 3 in Gemini: select an object and change only that, and call up artist styles with @</h3>
+    <p class="lead">Google released Nano Banana 3, its newest image model, together with a redesigned editor in the Gemini app. It is free for all users aged 18+, with limits that depend on the plan.</p>
+    <div class="body">
+      <p>The headline feature is object-level editing: select an element of the image and recolour, resize or erase it while leaving the rest untouched. The model supports multiple aspect ratios, transparent backgrounds, clearer text, stronger character consistency and multi-turn edits without scene drift. Google AI Pro and Ultra subscribers get up to 2K resolution and up to 10 images at once (others get 4). There is a template gallery with fill-in-the-blank prompts and custom styles: save colours, fonts and reference images, then invoke them in a prompt with <code>@name</code>. Images carry a SynthID watermark and C2PA metadata.</p>
+      <p>In the evening Google added "styles made by artists": packs from printmakers, typographers and 3D sculptors (such as Katharine T. Jacobs' Cyanotype or Antoni Tudisco's Synthetic dreams), labelled "Made by [artist] with Gemini". Commentators immediately asked what this means for Adobe.</p>
+    </div>
+    <div class="sources"><b>Sources:</b>
+      <ul>
+        <li>X: <a href="https://x.com/GeminiApp/status/2130354931924148633">@GeminiApp</a> · <a href="https://x.com/GeminiApp/status/2130359372874432595">@GeminiApp</a> · <a href="https://x.com/GeminiApp/status/2130359363357573338">@GeminiApp</a> · <a href="https://x.com/GeminiApp/status/2130408817766944946">@GeminiApp</a> · <a href="https://x.com/DavidOndrej1/status/2130401688599109706">@DavidOndrej1</a></li>
+        <li>Reports: <a href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/">Google</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="full" id="en-opencode">
+    <div class="kicker ai-c">Agent security · abuse</div>
+    <h3>An AI agent as a Trojan horse: ClickFix installs OpenCode and feeds it the attacker's instructions every hour</h3>
+    <p class="lead">Microsoft Threat Intelligence described a campaign aimed at cryptocurrency users in which the legitimate coding agent OpenCode becomes an engine for running the attacker's tasks on the victim's computer.</p>
+    <div class="body">
+      <p>The victim lands on a fake CAPTCHA on a "cryptocurrency prices" page (<code>wln[.]ink</code>) and pastes a command into the Run dialog. The script strips the Mark-of-the-Web, closes browsers, installs a "PDF Viewer" extension (ID <code>kklpcoclpjjfiboodbmcpogicnanoopp</code>) via the Chrome DevTools Protocol, and recomputes the HMAC signatures in the preferences files so the browser accepts it. The extension steals cookies, history, screenshots and form data, strips CSP headers and injects remote JavaScript. The <code>run-ai.ps1</code> script downloads OpenCode if it is missing and launches it with the attacker's instructions, and a scheduled task repeats this every hour.</p>
+      <p>This is a new pattern: rather than writing their own tooling, criminals hijack an agent that already has broad permissions and raises no suspicion. In Tools we also cover SkillCamo, a set of attacks that hide instructions in images attached to agent "skills".</p>
+      <div class="todo"><b>How to detect:</b> look for scheduled tasks launching PowerShell hourly, the <code>%LOCALAPPDATA%\PDFViewer</code> and <code>PDFViewerExt</code> folders, windowless browsers started with a debugging port, and OpenCode on machines where nobody installed it. Block connections to <code>wln[.]ink</code>, <code>pt.macbookboost[.]pro</code> and <code>pt.macosboost[.]pro</code>.</div>
+    </div>
+    <div class="sources"><b>Sources:</b>
+      <ul>
+        <li>X: <a href="https://x.com/MsftSecIntel/status/2130387826755752362">@MsftSecIntel</a> · <a href="https://x.com/DFIR_Radar/status/2130423004589092979">@DFIR_Radar</a> · <a href="https://x.com/KitPloit/status/2130492762583654796">@KitPloit</a></li>
+        <li>Reports: <a href="https://msft.it/6018xT2RE">Microsoft Threat Intelligence</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="full" id="en-codex">
+      <div class="kicker ai-c">AI for defence</div>
+      <h3>OpenAI: Codex traced NemesIIS through Exchange and SharePoint, and Daybreak goes to more defenders</h3>
+      <p class="lead">OpenAI described how it coordinated the response to NemesIIS. A Searchlight Cyber researcher brought a .NET bug, and OpenAI's team used Codex to work out what the same flaw gives an attacker in different products.</p>
+      <div class="body">
+        <p>Codex also helped build temporary protections in the lab. OpenAI says it coordinated a critical PHP fix the same way in October and released a tool to find vulnerable versions. Access to the Daybreak models has been extended to trusted researchers, security firms, open-source maintainers and essential-service operators. The company wants to measure AI's progress in security by how much it shortens the time from finding a flaw to patching the last machine.</p>
+      </div>
+      <div class="sources"><b>Sources:</b>
+        <ul>
+          <li>X: <a href="https://x.com/OpenAI/status/2130429982266843333">@OpenAI</a> · <a href="https://x.com/SLCyberSec/status/2130371844012122620">@SLCyberSec</a></li>
+          <li>Reports: <a href="https://openai.com/index/vulnerability-response-with-ai/">OpenAI</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="full" id="en-agenci">
+      <div class="kicker ai-c">Developer tools</div>
+      <h3>Claude Code compiled to native code: 40% less memory. Antigravity overtakes Codex in T3 Code</h3>
+      <p class="lead">Jarred Sumner announced that Claude Code is now compiled ahead of time to native code with Bun: 40% less memory and CPU, 20% faster startup and a 22% smaller binary.</p>
+      <div class="body">
+        <p>In T3 Code's stats, Google's Antigravity agent received more messages (16.5%) than Codex (15.8%) for the second day running. A month ago it was under 1%. Claude Code still leads with 62.5%. Theo Browne added thread groups to T3 Code (agents can organise them too), hot-swapping the whole frontend for a custom one, and direct machine pairing over LAN and Tailscale in case T3 Connect goes down. Dex Horthy, citing SlopCodeBench, reminds us that a model's ability to build something impressive is not the same as maintaining a system over time, and would like models to be trained on deleting and simplifying code too.</p>
+      </div>
+      <div class="sources"><b>Sources:</b>
+        <ul>
+          <li>X: <a href="https://x.com/jarredsumner/status/2130400680649359760">@jarredsumner</a> · <a href="https://x.com/argofowl/status/2130251970028212673">@argofowl</a> · <a href="https://x.com/theo/status/2130221161799942436">@theo</a> · <a href="https://x.com/jullerino/status/2130342514599264324">@jullerino</a> · <a href="https://x.com/jullerino/status/2130293116594761983">@jullerino</a> · <a href="https://x.com/dexhorthy/status/2130407071958909302">@dexhorthy</a> · <a href="https://x.com/dexhorthy/status/2130361769436832080">@dexhorthy</a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <article class="full" id="en-qwen">
+    <div class="kicker ai-c">Open source · local models</div>
+    <h3>Qwen4-35B on Vitalik Buterin's laptop and unrestricted "Cyber" builds. Local AI is becoming "good enough"</h3>
+    <p class="lead">Vitalik Buterin showed a summary of an Ethereum developer call produced in under a minute by Qwen4-35B running on his laptop. Costin Raiu rates the model close to Qwen 3.8-next, 35–50% faster on the same hardware and strong at cybersecurity tasks.</p>
+    <div class="body">
+      <p>The community quickly released versions without refusals: ready-made GGUF files of Qwen4-35B-A3B-Cyber (quantisations from Q3_K_M to Q8_0 plus a 74 MB LoRA adapter) described as a tool for "authorised research", and "uncensored" builds. Ahmad Osman promotes ODS, an open stack for running models yourself, and predicts that today's Opus 5.5 capabilities will fit in a 1B-parameter model within 18 months. That is a bold claim with no data behind it. Combined with tighter restrictions on closed models, and the fact that ARTEX ran on a local DeepSeek in the Mizan Chain test, it shows where the weight is shifting.</p>
+    </div>
+    <div class="sources"><b>Sources:</b>
+      <ul>
+        <li>X: <a href="https://x.com/craiu/status/2130281822843986390">@craiu</a> · <a href="https://x.com/VitalikButerin/status/2130154239066562998">@VitalikButerin</a> · <a href="https://x.com/blackorbird/status/2130512151026848057">@blackorbird</a> · <a href="https://x.com/DavidOndrej1/status/2130319769081455059">@DavidOndrej1</a> · <a href="https://x.com/TheAhmadOsman/status/2130350380550946870">@TheAhmadOsman</a> · <a href="https://x.com/TheAhmadOsman/status/2130438799536902448">@TheAhmadOsman</a></li>
+        <li>Reports: <a href="https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF">Qwen4-35B-A3B-Cyber (Hugging Face)</a> · <a href="https://github.com/Osmantic/ODS">ODS (GitHub)</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ============ RESEARCH ============ -->
+  <h2 class="section ai" id="en-badania">Research &amp; new architectures <span class="tag">Research</span></h2>
+
+  <article class="full" id="en-hyenas">
+    <div class="kicker ai-c">Bug-hunting agents · Microsoft Research</div>
+    <h3>Hyenas: a multi-agent system in the Windows build pipeline found 266 flaws. But only one report in five was correct</h3>
+    <p class="lead">Microsoft Research and UC San Diego described Hyenas, a system of many AI agents running directly inside the Windows build and test process. It explains the record Patch Tuesday numbers.</p>
+    <div class="body">
+      <p>The agents, which use GPT-5.4 and Claude 4.6 among others, read code, form hypotheses about bugs and try to confirm them. The result: 266 CVEs across Windows, the Linux kernel and open-source projects, 196 of them (73.7%) rated critical or high, all already patched. Windows accounted for 225 new bugs, such as CVE-2026-33827 (a use-after-free in <code>tcpip.sys</code> in IPv4 source routing, potentially unauthenticated RCE) and CVE-2026-33824 (a double free in IKEv2, LocalSystem privileges). In 5% of the Linux kernel it found 33 CVEs, eight of which have private privilege-escalation exploits.</p>
+      <p>For non-specialists, two numbers from a test on 294 vulnerabilities the models could not have seen in training matter most: the system detected 60.7% of them, but only 22.9% of its reports pointed to a real bug. The rest were false alarms a human has to filter out. One full run costs about $4,718.</p>
+      <div class="todo"><b>Why it matters:</b> vendors with access to their own code can find flaws in bulk, so the pace of patches will keep rising. For defenders that means more patches and a greater need to prioritise; for attackers, faster exploit development from patches.</div>
+    </div>
+    <div class="sources"><b>Sources:</b>
+      <ul>
+        <li>X: <a href="https://x.com/helpnetsecurity/status/2130240986957943063">@helpnetsecurity</a></li>
+        <li>Reports: <a href="https://www.helpnetsecurity.com/2026/12/08/microsoft-ai-finds-windows-vulnerabilities/">Help Net Security</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ============ TOOLS ============ -->
+  <h2 class="section tools" id="en-narzedzia">Tools &amp; reading <span class="tag">Worth a look</span></h2>
+  <ul class="brief">
+    <li><b>Opening untrusted code safely:</b> safeclone finds traps in unfamiliar repos (Git hooks, VS Code tasks, devcontainers, npm scripts), disarms them and installs dependencies in a sandbox with decoy keys. Useful against PolinRider, whose new variant in Packagist packages starts from a hidden <code>.vscode/inq</code> task. <span class="src"><a href="https://x.com/KitPloit/status/2130533032733860071">@KitPloit</a> · <a href="https://x.com/nextronresearch/status/2130225814339760274">@nextronresearch</a></span></li>
+    <li><b>AI and agent security:</b> SkillCamo (attacks hiding instructions in skill images, plus the ExecScan scanner), claude-react-security (a Claude Code plugin for reviewing React, Next.js and Vite) and phantom for testing the robustness of AI-generated video detectors. <span class="src"><a href="https://x.com/KitPloit/status/2130492762583654796">@KitPloit</a> · <a href="https://x.com/KitPloit/status/2130211024858939607">@KitPloit</a> · <a href="https://x.com/KitPloit/status/2130331991715303705">@KitPloit</a></span></li>
+    <li><b>OSINT and CTI:</b> libreOSINT and flowsint for graph-based link analysis, Watcher from Thales CERT (an AI-powered CTI platform), and Lenny Zeltser on how employee résumés reveal which remote access tools a company uses. <span class="src"><a href="https://x.com/KitPloit/status/2130251348868280610">@KitPloit</a> · <a href="https://x.com/KitPloit/status/2130291680028815659">@KitPloit</a> · <a href="https://x.com/Dinosn/status/2130291772861608300">@Dinosn</a> · <a href="https://x.com/lennyzeltser/status/2130446645641007211">@lennyzeltser</a></span></li>
+    <li><b>Post-quantum cryptography:</b> oqs-provider adds PQC algorithms to OpenSSL 3, QuantumVault is a self-hosted vault with hybrid ML-KEM-768 and X25519, and Microsoft describes Caliptra 2.2 and hardware roots of trust that no update can patch. <span class="src"><a href="https://x.com/KitPloit/status/2130452458493149247">@KitPloit</a> · <a href="https://x.com/KitPloit/status/2130372310322311489">@KitPloit</a> · <a href="https://x.com/ellishlomo/status/2130285041401905521">@ellishlomo</a></span></li>
+    <li><b>Reading:</b> an anatomy of the "Personal Knowledge Graph", the macOS daemons that build a graph of who you know and what you do, Detectify on hacking APIs in 2026, NIST Privacy Framework 1.1 realigned with CSF 2.0, and Ken Shirriff on the logarithm algorithms in the Intel 8087 coprocessor. <span class="src"><a href="https://x.com/blackorbird/status/2130319299613196714">@blackorbird</a> · <a href="https://x.com/Dinosn/status/2130285562112434602">@Dinosn</a> · <a href="https://x.com/NISTcyber/status/2130323002667466902">@NISTcyber</a> · <a href="https://x.com/Dinosn/status/2130379699759276085">@Dinosn</a></span></li>
+    <li><b>Training and events:</b> SEKTOR7 labs moved to Windows 11, free Sekurak training for the healthcare sector, Black Hat Europe with its AI Security Summit, the NOVA talk on models for detecting malicious prompts (Thursday) and Early Bird tickets for Oh My H@ck 2027. <span class="src"><a href="https://x.com/SEKTOR7net/status/2130280482168316123">@SEKTOR7net</a> · <a href="https://x.com/Sekurak/status/2130212251860943090">@Sekurak</a> · <a href="https://x.com/BlackHatEvents/status/2130217722403299459">@BlackHatEvents</a> · <a href="https://x.com/fr0gger_/status/2130218730244153698">@fr0gger_</a> · <a href="https://x.com/Zaufana3Strona/status/2130300766036664359">@Zaufana3Strona</a></span></li>
+  </ul>
+
+  <footer>
+    Sources: posts from the last ~26 h by the accounts listed in <code>_konfiguracja/zrodla.md</code>, plus the reports those posts refer to. Articles were written by Claude from this material, so check the details in the sources before acting. IP addresses and domains from indicators of compromise are defanged, e.g. <code>1[.]2.3[.]4</code>.
+  </footer>
+  </div><!-- /lang-en -->
+</div>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('langBtn');
+    var titles = { pl: 'Gazetka Cyber & AI — 09.12.2026', en: 'Cyber & AI Daily — 9 Dec 2026' };
+    function set(lang) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      document.title = titles[lang];
+      btn.textContent = lang === 'en' ? '🇵🇱 Polski' : '🇬🇧 English';
+      try { localStorage.setItem('gazetka-lang', lang); } catch (e) {}
+    }
+    var saved = 'pl';
+    try { saved = localStorage.getItem('gazetka-lang') || 'pl'; } catch (e) {}
+    set(saved);
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-lang') === 'en' ? 'pl' : 'en';
+      set(next); window.scrollTo(0, 0);
+    });
+  })();
+</script>
+</body>
+</html>
